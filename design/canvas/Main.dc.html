@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>天気連動文字盤 案A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1916px; height: 2200px; box-sizing: border-box; padding: 64px; background: #eef0f3; font-family: 'Noto Sans JP', sans-serif; color: #15191f; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: 0.01em">天気で背景が変わる文字盤 — Xiaomi Smart Band 11</h1>
+<p style="margin: 0; font-size: 16px; color: #4a525e; max-width: 1700px">212×520px ・ 背景は4層の重ね合わせ（空・太陽/月＝時刻、雲や雨＝天気の種類、夜/夕方の色味＝時刻） ・ 上：天気（湿度・AQI・UV）／ 中央：時刻 ／ 下：ヘルス ／ 最下部：バッテリー</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #4a525e">昼</h2>
+<div style="display: flex; gap: 32px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="clear" time="day" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">晴れ</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="partly" time="day" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">晴れ時々くもり</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="overcast" time="day" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">くもり</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="rain" time="day" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雨</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="thunder" time="day" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雷雨</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="snow" time="day" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雪</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="fog" time="day" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">霧</span>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #4a525e">夕方</h2>
+<div style="display: flex; gap: 32px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="clear" time="dusk" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">晴れ</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="partly" time="dusk" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">晴れ時々くもり</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="overcast" time="dusk" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">くもり</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="rain" time="dusk" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雨</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="thunder" time="dusk" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雷雨</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="snow" time="dusk" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雪</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="fog" time="dusk" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">霧</span>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #4a525e">夜</h2>
+<div style="display: flex; gap: 32px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="clear" time="night" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">晴れ</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="partly" time="night" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">晴れ時々くもり</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="overcast" time="night" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">くもり</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="rain" time="night" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雨</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="thunder" time="night" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雷雨</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="snow" time="night" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">雪</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="padding: 8px; background: #0b0b0d; border-radius: 114px"><dc-import name="Face" weather="fog" time="night" hint-size="212px,520px"></dc-import></div>
+<span style="font-size: 15px; font-weight: 500">霧</span>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1916,"height":2200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

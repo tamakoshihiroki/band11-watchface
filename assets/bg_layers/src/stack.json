@@ -1,0 +1,18 @@
+{
+  "day": [
+    "sky_day",
+    "sun",
+    "{weather}"
+  ],
+  "dusk": [
+    "sky_dusk",
+    "{weather}",
+    "tint_dusk"
+  ],
+  "night": [
+    "sky_night",
+    "moon",
+    "{weather}",
+    "tint_night"
+  ]
+}

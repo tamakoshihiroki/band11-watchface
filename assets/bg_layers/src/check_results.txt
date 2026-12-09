@@ -1,0 +1,164 @@
+1. Stacking table: {"day": ["sky_day", "sun", "{weather}"], "dusk": ["sky_dusk", "{weather}", "tint_dusk"], "night": ["sky_night", "moon", "{weather}", "tint_night"]}
+PASS: clear day = sky_day + sun; dusk = sky_dusk + tint_dusk; night = sky_night + moon + tint_night.
+2–3. canvas: sun/moon difference, maximum RGB channel /255 (box; whole frame)
+  partly_day: 191/255; 191/255
+  partly_night: 121/255; 121/255
+  overcast_day: 0/255; 0/255
+  overcast_night: 0/255; 0/255
+  rain_day: 0/255; 0/255
+  rain_night: 0/255; 0/255
+  thunder_day: 0/255; 0/255
+  thunder_night: 0/255; 0/255
+  snow_day: 0/255; 0/255
+  snow_night: 0/255; 0/255
+  fog_day: 0/255; 0/255
+  fog_night: 0/255; 0/255
+4. canvas: night cloud-area mean linear luminance (alpha >= .5, y < 150) vs same night-sky pixels
+  partly: 0.0328 vs 0.0100
+  overcast: 0.0484 vs 0.0091
+  rain: 0.0608 vs 0.0091
+  thunder: 0.0495 vs 0.0091
+  snow: 0.0508 vs 0.0091
+  fog: 0.0482 vs 0.0091
+5. canvas: white-text contrast using 90th percentile linear luminance, temperature / clock
+  clear_day: 5.46:1 / 6.35:1
+  clear_dusk: 9.52:1 / 9.37:1
+  clear_night: 17.65:1 / 17.95:1
+  partly_day: 5.46:1 / 6.35:1
+  partly_dusk: 9.52:1 / 9.37:1
+  partly_night: 17.65:1 / 17.95:1
+  overcast_day: 5.40:1 / 6.35:1
+  overcast_dusk: 8.89:1 / 9.37:1
+  overcast_night: 16.57:1 / 17.95:1
+  rain_day: 5.31:1 / 6.19:1
+  rain_dusk: 8.65:1 / 9.28:1
+  rain_night: 16.25:1 / 17.82:1
+  thunder_day: 5.61:1 / 6.35:1
+  thunder_dusk: 9.16:1 / 9.37:1
+  thunder_night: 16.75:1 / 17.95:1
+  snow_day: 5.40:1 / 6.35:1
+  snow_dusk: 8.89:1 / 9.37:1
+  snow_night: 16.57:1 / 17.95:1
+  fog_day: 5.41:1 / 6.26:1
+  fog_dusk: 8.86:1 / 8.40:1
+  fog_night: 16.43:1 / 16.78:1
+  Minimum: 5.31:1
+6. canvas: alpha min/max, zero share, corners TL/TR/BL/BR (0–255)
+  moon.png: 0/255; zero=95.93%; corners=[0, 0, 0, 0]
+  sky_day.png: 255/255; zero=0.00%; corners=[255, 255, 255, 255]
+  sky_dusk.png: 255/255; zero=0.00%; corners=[255, 255, 255, 255]
+  sky_night.png: 255/255; zero=0.00%; corners=[255, 255, 255, 255]
+  sun.png: 0/255; zero=93.86%; corners=[0, 0, 0, 0]
+  tint_dusk.png: 51/51; zero=0.00%; corners=[51, 51, 51, 51]
+  tint_night.png: 128/128; zero=0.00%; corners=[128, 128, 128, 128]
+  wx_fog.png: 0/255; zero=11.99%; corners=[255, 255, 0, 0]
+  wx_overcast.png: 0/255; zero=64.01%; corners=[255, 255, 0, 0]
+  wx_partly.png: 0/255; zero=79.12%; corners=[3, 255, 0, 0]
+  wx_rain.png: 0/255; zero=57.25%; corners=[255, 255, 0, 0]
+  wx_snow.png: 0/255; zero=63.79%; corners=[255, 255, 0, 0]
+  wx_thunder.png: 0/255; zero=64.01%; corners=[255, 255, 0, 0]
+2–3. device: sun/moon difference, maximum RGB channel /255 (box; whole frame)
+  partly_day: 188/255; 188/255
+  partly_night: 117/255; 117/255
+  overcast_day: 0/255; 0/255
+  overcast_night: 0/255; 0/255
+  rain_day: 0/255; 0/255
+  rain_night: 0/255; 0/255
+  thunder_day: 0/255; 0/255
+  thunder_night: 0/255; 0/255
+  snow_day: 0/255; 0/255
+  snow_night: 0/255; 0/255
+  fog_day: 0/255; 0/255
+  fog_night: 0/255; 0/255
+4. device: night cloud-area mean linear luminance (alpha >= .5, y < 150) vs same night-sky pixels
+  partly: 0.0318 vs 0.0096
+  overcast: 0.0477 vs 0.0087
+  rain: 0.0595 vs 0.0087
+  thunder: 0.0487 vs 0.0087
+  snow: 0.0501 vs 0.0087
+  fog: 0.0474 vs 0.0087
+5. device: white-text contrast using 90th percentile linear luminance, temperature / clock
+  clear_day: 5.52:1 / 6.28:1
+  clear_dusk: 9.57:1 / 9.51:1
+  clear_night: 17.75:1 / 17.95:1
+  partly_day: 5.52:1 / 6.28:1
+  partly_dusk: 9.57:1 / 9.51:1
+  partly_night: 17.75:1 / 17.95:1
+  overcast_day: 5.47:1 / 6.28:1
+  overcast_dusk: 8.95:1 / 9.51:1
+  overcast_night: 16.74:1 / 17.95:1
+  rain_day: 5.19:1 / 6.18:1
+  rain_dusk: 8.56:1 / 9.25:1
+  rain_night: 16.42:1 / 17.81:1
+  thunder_day: 5.69:1 / 6.28:1
+  thunder_dusk: 9.23:1 / 9.51:1
+  thunder_night: 16.89:1 / 17.95:1
+  snow_day: 5.40:1 / 6.28:1
+  snow_dusk: 9.03:1 / 9.51:1
+  snow_night: 16.58:1 / 17.95:1
+  fog_day: 5.41:1 / 6.19:1
+  fog_dusk: 8.98:1 / 8.41:1
+  fog_night: 16.58:1 / 16.91:1
+  Minimum: 5.19:1
+6. device: alpha min/max, zero share, corners TL/TR/BL/BR (0–255)
+  moon.png: 0/246; zero=95.82%; corners=[0, 0, 0, 0]
+  sky_day.png: 255/255; zero=0.00%; corners=[255, 255, 255, 255]
+  sky_dusk.png: 255/255; zero=0.00%; corners=[255, 255, 255, 255]
+  sky_night.png: 255/255; zero=0.00%; corners=[255, 255, 255, 255]
+  sun.png: 0/255; zero=93.78%; corners=[0, 0, 0, 0]
+  tint_dusk.png: 51/51; zero=0.00%; corners=[51, 51, 51, 51]
+  tint_night.png: 128/128; zero=0.00%; corners=[128, 128, 128, 128]
+  wx_fog.png: 0/255; zero=12.00%; corners=[255, 255, 0, 0]
+  wx_overcast.png: 0/255; zero=64.01%; corners=[255, 255, 0, 0]
+  wx_partly.png: 0/255; zero=79.03%; corners=[4, 255, 0, 0]
+  wx_rain.png: 0/255; zero=54.85%; corners=[255, 255, 0, 0]
+  wx_snow.png: 0/255; zero=63.63%; corners=[255, 255, 0, 0]
+  wx_thunder.png: 0/255; zero=64.01%; corners=[255, 255, 0, 0]
+  Tints intentionally cover the entire rectangle: alpha==0 share is 0%, as specified.
+7. device/: 13 files, 197,410 bytes (192.78 KiB)
+  moon.png: 2,543 bytes
+  sky_day.png: 44,817 bytes
+  sky_dusk.png: 43,450 bytes
+  sky_night.png: 35,595 bytes
+  sun.png: 2,312 bytes
+  tint_dusk.png: 980 bytes
+  tint_night.png: 980 bytes
+  wx_fog.png: 10,426 bytes
+  wx_overcast.png: 6,157 bytes
+  wx_partly.png: 6,833 bytes
+  wx_rain.png: 28,347 bytes
+  wx_snow.png: 6,304 bytes
+  wx_thunder.png: 8,666 bytes
+bg/ unchanged: verified SHA-256.
+Fixed layers: sky_*, sun, moon, wx_partly, tint_* byte-identical in canvas/device/raw (SHA-256).
+8. Revised cloud silhouettes: first 50% opacity crossing below y=120 (device coordinates).
+  overcast: y=137.5..177.5, range=40.0, std=11.7 px
+    canvas delivered contour: 137.5..177.5, variation=40.0 px; body-box alpha min=255/255
+    device delivered contour: 138.0..178.0, variation=40.0 px; body-box alpha min=255/255
+    text veil alpha mean=0.033, p90=0.110; upper RGB span=0.038; below y300 alpha max=0.000
+    upper linear luminance variation: -8.5%..+8.3%
+  rain: y=137.5..177.5, range=40.0, std=11.7 px
+    canvas delivered contour: 137.5..179.5, variation=42.0 px; body-box alpha min=255/255
+    device delivered contour: 136.0..180.0, variation=44.0 px; body-box alpha min=255/255
+    text veil alpha mean=0.033, p90=0.110; upper RGB span=0.038; below y300 alpha max=0.000
+    upper linear luminance variation: -8.5%..+8.3%
+  thunder: y=137.5..177.5, range=40.0, std=11.7 px
+    canvas delivered contour: 137.5..177.5, variation=40.0 px; body-box alpha min=255/255
+    device delivered contour: 137.0..177.0, variation=40.0 px; body-box alpha min=255/255
+    text veil alpha mean=0.033, p90=0.110; upper RGB span=0.035; below y300 alpha max=0.000
+    upper linear luminance variation: -8.4%..+8.6%
+  snow: y=137.5..177.5, range=40.0, std=11.7 px
+    canvas delivered contour: 137.5..177.5, variation=40.0 px; body-box alpha min=255/255
+    device delivered contour: 137.0..177.0, variation=40.0 px; body-box alpha min=255/255
+    text veil alpha mean=0.033, p90=0.110; upper RGB span=0.038; below y300 alpha max=0.000
+    upper linear luminance variation: -8.5%..+8.3%
+  fog: y=137.5..177.5, range=40.0, std=12.0 px
+    canvas delivered contour: 137.5..177.5, variation=40.0 px; body-box alpha min=255/255
+    device delivered contour: 138.0..178.0, variation=40.0 px; body-box alpha min=255/255
+    text veil alpha mean=0.093, p90=0.161; upper RGB span=0.029; below y300 alpha max=0.157
+    upper linear luminance variation: -6.5%..+6.3%
+9. Night effects: compare generated base-cloud composite with final device composite (before text).
+  rain: max brightening 81/255; 2686 pixels brighten >20/255 in y<340
+  snow: max brightening 118/255; 705 pixels brighten >20/255 in y<340
+  thunder: max brightening 71/255; 3042 pixels brighten >20/255 in y<340
+PASS: all checks.

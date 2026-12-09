@@ -1,0 +1,382 @@
+{
+  "sky_day": {
+    "colors": 256,
+    "bytes": 44817,
+    "rmse_255": 1.26,
+    "p99_error_255": 4.0,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 22475,
+        "rmse": 3.931,
+        "p99": 14.0
+      },
+      {
+        "colors": 64,
+        "bytes": 28849,
+        "rmse": 3.241,
+        "p99": 11.0
+      },
+      {
+        "colors": 128,
+        "bytes": 34943,
+        "rmse": 1.773,
+        "p99": 6.0
+      },
+      {
+        "colors": 256,
+        "bytes": 44817,
+        "rmse": 1.26,
+        "p99": 4.0
+      }
+    ]
+  },
+  "sky_dusk": {
+    "colors": 256,
+    "bytes": 43450,
+    "rmse_255": 1.667,
+    "p99_error_255": 5.0,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 22539,
+        "rmse": 6.95,
+        "p99": 28.0
+      },
+      {
+        "colors": 64,
+        "bytes": 29713,
+        "rmse": 3.589,
+        "p99": 13.0
+      },
+      {
+        "colors": 128,
+        "bytes": 36877,
+        "rmse": 2.664,
+        "p99": 10.0
+      },
+      {
+        "colors": 256,
+        "bytes": 43450,
+        "rmse": 1.667,
+        "p99": 5.0
+      }
+    ]
+  },
+  "sky_night": {
+    "colors": 128,
+    "bytes": 35595,
+    "rmse_255": 1.2,
+    "p99_error_255": 4.0,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 24629,
+        "rmse": 2.493,
+        "p99": 11.0
+      },
+      {
+        "colors": 64,
+        "bytes": 29691,
+        "rmse": 1.603,
+        "p99": 6.0
+      },
+      {
+        "colors": 128,
+        "bytes": 35595,
+        "rmse": 1.2,
+        "p99": 4.0
+      },
+      {
+        "colors": 256,
+        "bytes": 38937,
+        "rmse": 1.125,
+        "p99": 3.0
+      }
+    ]
+  },
+  "sun": {
+    "colors": 32,
+    "bytes": 2312,
+    "rmse_255": 0.517,
+    "p99_error_255": 2.632,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 2312,
+        "rmse": 0.517,
+        "p99": 2.632
+      },
+      {
+        "colors": 64,
+        "bytes": 3106,
+        "rmse": 0.3,
+        "p99": 1.402
+      },
+      {
+        "colors": 128,
+        "bytes": 4411,
+        "rmse": 0.195,
+        "p99": 0.97
+      },
+      {
+        "colors": 256,
+        "bytes": 6208,
+        "rmse": 0.149,
+        "p99": 0.822
+      }
+    ]
+  },
+  "moon": {
+    "colors": 32,
+    "bytes": 2543,
+    "rmse_255": 0.343,
+    "p99_error_255": 1.149,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 2543,
+        "rmse": 0.343,
+        "p99": 1.149
+      },
+      {
+        "colors": 64,
+        "bytes": 3050,
+        "rmse": 0.232,
+        "p99": 0.937
+      },
+      {
+        "colors": 128,
+        "bytes": 4026,
+        "rmse": 0.169,
+        "p99": 0.772
+      },
+      {
+        "colors": 256,
+        "bytes": 5268,
+        "rmse": 0.123,
+        "p99": 0.612
+      }
+    ]
+  },
+  "wx_partly": {
+    "colors": 32,
+    "bytes": 6833,
+    "rmse_255": 0.544,
+    "p99_error_255": 2.459,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 6833,
+        "rmse": 0.544,
+        "p99": 2.459
+      },
+      {
+        "colors": 64,
+        "bytes": 9533,
+        "rmse": 0.358,
+        "p99": 1.558
+      },
+      {
+        "colors": 128,
+        "bytes": 12954,
+        "rmse": 0.279,
+        "p99": 1.231
+      },
+      {
+        "colors": 256,
+        "bytes": 16999,
+        "rmse": 0.222,
+        "p99": 0.988
+      }
+    ]
+  },
+  "wx_overcast": {
+    "colors": 32,
+    "bytes": 6157,
+    "rmse_255": 0.426,
+    "p99_error_255": 1.998,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 6157,
+        "rmse": 0.426,
+        "p99": 1.998
+      },
+      {
+        "colors": 64,
+        "bytes": 8066,
+        "rmse": 0.277,
+        "p99": 1.324
+      },
+      {
+        "colors": 128,
+        "bytes": 10073,
+        "rmse": 0.201,
+        "p99": 1.002
+      },
+      {
+        "colors": 256,
+        "bytes": 12841,
+        "rmse": 0.173,
+        "p99": 0.941
+      }
+    ]
+  },
+  "wx_rain": {
+    "colors": 64,
+    "bytes": 28347,
+    "rmse_255": 1.18,
+    "p99_error_255": 5.0,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 20958,
+        "rmse": 1.818,
+        "p99": 7.152
+      },
+      {
+        "colors": 64,
+        "bytes": 28347,
+        "rmse": 1.18,
+        "p99": 5.0
+      },
+      {
+        "colors": 128,
+        "bytes": 34955,
+        "rmse": 0.8,
+        "p99": 3.382
+      },
+      {
+        "colors": 256,
+        "bytes": 43101,
+        "rmse": 0.572,
+        "p99": 2.392
+      }
+    ]
+  },
+  "wx_thunder": {
+    "colors": 64,
+    "bytes": 8666,
+    "rmse_255": 0.77,
+    "p99_error_255": 3.0,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 4973,
+        "rmse": 1.449,
+        "p99": 6.0
+      },
+      {
+        "colors": 64,
+        "bytes": 8666,
+        "rmse": 0.77,
+        "p99": 3.0
+      },
+      {
+        "colors": 128,
+        "bytes": 14247,
+        "rmse": 0.488,
+        "p99": 2.0
+      },
+      {
+        "colors": 256,
+        "bytes": 20563,
+        "rmse": 0.316,
+        "p99": 1.091
+      }
+    ]
+  },
+  "wx_snow": {
+    "colors": 32,
+    "bytes": 6304,
+    "rmse_255": 1.213,
+    "p99_error_255": 4.0,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 6304,
+        "rmse": 1.213,
+        "p99": 4.0
+      },
+      {
+        "colors": 64,
+        "bytes": 10359,
+        "rmse": 0.658,
+        "p99": 2.255
+      },
+      {
+        "colors": 128,
+        "bytes": 12873,
+        "rmse": 0.414,
+        "p99": 1.558
+      },
+      {
+        "colors": 256,
+        "bytes": 16659,
+        "rmse": 0.272,
+        "p99": 1.071
+      }
+    ]
+  },
+  "wx_fog": {
+    "colors": 64,
+    "bytes": 10426,
+    "rmse_255": 0.525,
+    "p99_error_255": 1.931,
+    "candidates": [
+      {
+        "colors": 32,
+        "bytes": 7644,
+        "rmse": 0.825,
+        "p99": 3.295
+      },
+      {
+        "colors": 64,
+        "bytes": 10426,
+        "rmse": 0.525,
+        "p99": 1.931
+      },
+      {
+        "colors": 128,
+        "bytes": 14174,
+        "rmse": 0.382,
+        "p99": 1.394
+      },
+      {
+        "colors": 256,
+        "bytes": 17085,
+        "rmse": 0.266,
+        "p99": 1.035
+      }
+    ]
+  },
+  "tint_dusk": {
+    "colors": 2,
+    "bytes": 980,
+    "rmse_255": 0.0,
+    "p99_error_255": 0.0,
+    "candidates": [
+      {
+        "colors": 2,
+        "bytes": 980,
+        "rmse": 0.0,
+        "p99": 0.0
+      }
+    ]
+  },
+  "tint_night": {
+    "colors": 2,
+    "bytes": 980,
+    "rmse_255": 0.0,
+    "p99_error_255": 0.0,
+    "candidates": [
+      {
+        "colors": 2,
+        "bytes": 980,
+        "rmse": 0.0,
+        "p99": 0.0
+      }
+    ]
+  }
+}

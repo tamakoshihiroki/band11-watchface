@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>天気連動文字盤</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.L{position:absolute;left:0;top:0;width:212px;height:520px;background-size:212px 520px;background-repeat:no-repeat}
+.sky-day{background-image:url(/_blob/6452aa766a01714eb48a3e6c2fb45ce4)}
+.sky-dusk{background-image:url(/_blob/d00376f7f94ac208ab1cb4402b6a4b75)}
+.sky-night{background-image:url(/_blob/c6eb0a3adf0b24ce103f1116dafff346)}
+.cel-sun{background-image:url(/_blob/a14203e58089936c83c31416bd375f84)}
+.cel-moon{background-image:url(/_blob/418c2cb0710ad8e2c04027c9811e1566)}
+.tint-dusk{background-image:url(/_blob/2b30e0f9a0e155f295c06d9bf8adda77)}
+.tint-night{background-image:url(/_blob/591bd701f735ea91847284370470ddd6)}
+.wx-partly{background-image:url(/_blob/4da01556422cc5daa21630318a3c096a)}
+.wx-overcast{background-image:url(/_blob/e618172074ddc2959a288e90eaf29a3a)}
+.wx-rain{background-image:url(/_blob/bb529cc8e595ddcc901829b51510aefa)}
+.wx-thunder{background-image:url(/_blob/55358120093ff820b6fc75fda0173c02)}
+.wx-snow{background-image:url(/_blob/1c9390672bfcee86b2c9f5e64dc1091e)}
+.wx-fog{background-image:url(/_blob/e24b2d2b9ddebc22533c921592a32b6d)}
+</style>
+</helmet>
+<div style="position: relative; background: #05070c; width: 212px; height: 520px; overflow: hidden; border-radius: 106px; font-family: 'Noto Sans JP', sans-serif; color: #ffffff">
+<div aria-hidden="true" class="L sky-{{tod}}"></div>
+<sc-if value="{{hasCel}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" class="L cel-{{cel}}"></div></sc-if>
+<sc-if value="{{hasWx}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" class="L wx-{{wx}}"></div></sc-if>
+<sc-if value="{{hasTint}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" class="L tint-{{tod}}"></div></sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0px; background: {{scrim}}"></div>
+
+<div aria-hidden="true" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 96px">
+<div style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: {{batHeight}}; background: {{batFill}}"></div>
+</div>
+
+<div style="position: relative; height: 100%; box-sizing: border-box; padding: 40px 14px 0px; display: flex; flex-direction: column">
+
+<section aria-label="天気" style="display: flex; flex-direction: column; align-items: center">
+<div style="display: flex; align-items: center; gap: 6px">
+<sc-if value="{{iconSun}}" hint-placeholder-val="{{ true }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</sc-if>
+<sc-if value="{{iconCloud}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"></path></svg>
+</sc-if>
+<sc-if value="{{iconRain}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"></path><path d="M16 14v6M8 14v6M12 16v6"></path></svg>
+</sc-if>
+<sc-if value="{{iconSnow}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"></path></svg>
+</sc-if>
+<sc-if value="{{iconMoon}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg>
+</sc-if>
+<sc-if value="{{iconHaze}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h14M3 12h18M3 16h12M7 20h10"></path></svg>
+</sc-if>
+<sc-if value="{{iconThunder}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.3A7 7 0 1 1 15.7 9h1.8a4.5 4.5 0 0 1 2.2 8.4"></path><path d="M13 11l-3.5 5h5l-3.5 5"></path></svg>
+</sc-if>
+<span style="font-family: 'Outfit', sans-serif; font-size: 52px; font-weight: 400; line-height: 54px; letter-spacing: -1px">{{tempText}}</span>
+<span style="font-size: 15px; font-weight: 700; line-height: 18px">{{label}}</span>
+</div>
+<div style="margin-top: 8px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px">
+<div style="display: flex; flex-direction: column; align-items: center">
+<span style="font-size: 12px; font-weight: 500; line-height: 15px">湿度</span>
+<span style="font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 500; line-height: 25px">{{hum}}%</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center">
+<span style="font-size: 12px; font-weight: 500; line-height: 15px">AQI</span>
+<span style="font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 600; line-height: 25px; color: {{aqiColor}}">{{aqi}}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center">
+<span style="font-size: 12px; font-weight: 500; line-height: 15px">UV</span>
+<span style="font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 500; line-height: 25px">{{uv}}</span>
+</div>
+</div>
+</section>
+
+<section aria-label="時刻" style="margin-top: 16px; display: flex; flex-direction: column; align-items: center">
+<span style="font-size: 15px; font-weight: 500; line-height: 19px">11/15 日曜日</span>
+<span style="font-family: 'Outfit', sans-serif; font-size: 74px; font-weight: 300; line-height: 74px; letter-spacing: -3px">10:09</span>
+</section>
+
+<section aria-label="ヘルス" style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px; padding-left: 4px">
+<div style="position: relative; width: 84px; height: 84px; flex-shrink: 0">
+<svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="7"></circle><circle cx="42" cy="42" r="36" fill="none" stroke="#9ef0a9" stroke-width="7" stroke-linecap="round" stroke-dasharray="{{vitDash}}" transform="rotate(-90 42 42)"></circle></svg>
+<div style="position: absolute; inset: 0px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div style="display: flex; align-items: baseline; gap: 1px">
+<span style="font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 600; line-height: 34px">{{moveMin}}</span>
+<span style="font-size: 12px; font-weight: 500; line-height: 15px">分</span>
+</div>
+<span style="font-size: 12px; font-weight: 500; line-height: 15px">運動</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 13px; font-weight: 500; line-height: 16px">ストレス</span>
+<span style="font-family: 'Outfit', sans-serif; font-size: 34px; font-weight: 500; line-height: 36px; color: #d9c8ff">{{stress}}</span>
+<span style="font-size: 13px; font-weight: 500; line-height: 16px">{{stressLabel}}</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 6px 2px 0px">
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 4px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8fd3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0ZM20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6C14.6 6 14 7.8 14 9.5c0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0ZM16 17h4M4 13h4"></path></svg>
+<span style="font-size: 12px; font-weight: 500; line-height: 15px">歩数</span>
+</div>
+<span style="font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 500; line-height: 27px; letter-spacing: -0.5px">{{steps}}</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 4px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffb36b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.2 1-3.1.1 1.6 1.5 2.6 2.5 2.6z"></path></svg>
+<span style="font-size: 12px; font-weight: 500; line-height: 15px">kcal</span>
+</div>
+<span style="font-family: 'Outfit', sans-serif; font-size: 19px; font-weight: 500; line-height: 27px">{{kcal}}</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 4px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff8f8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"></path></svg>
+<span style="font-size: 12px; font-weight: 500; line-height: 15px">心拍</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 2px">
+<span style="font-family: 'Outfit', sans-serif; font-size: 19px; font-weight: 500; line-height: 27px">{{hr}}</span>
+<span style="font-size: 11px; line-height: 14px">bpm</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<div style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 96px; display: flex; align-items: flex-start; justify-content: center; gap: 4px; padding-top: 44px; box-sizing: border-box; color: {{batText}}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM22 11v2"></path></svg>
+<span style="font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 400; line-height: 14px">{{battery}}%</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;weather&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;clear&quot;,&quot;partly&quot;,&quot;overcast&quot;,&quot;rain&quot;,&quot;thunder&quot;,&quot;snow&quot;,&quot;fog&quot;],&quot;default&quot;:&quot;clear&quot;},&quot;time&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;day&quot;,&quot;night&quot;,&quot;dusk&quot;],&quot;default&quot;:&quot;day&quot;},&quot;battery&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;default&quot;:78},&quot;$preview&quot;:{&quot;width&quot;:212,&quot;height&quot;:520}}">
+class Component extends DCLogic {
+renderVals() {
+const W = {
+clear: { label: '晴れ', temp: 18, hum: 48, aqi: 42, uv: 7, rainProb: 10, tmrMin: 8 },
+partly: { label: '晴れ時々くもり', short: '時々くもり', temp: 16, hum: 55, aqi: 48, uv: 5, rainProb: 20, tmrMin: 7 },
+overcast: { label: 'くもり', temp: 14, hum: 66, aqi: 58, uv: 2, rainProb: 30, tmrMin: 6 },
+rain: { label: '雨', temp: 12, hum: 92, aqi: 21, uv: 1, rainProb: 80, tmrMin: 7 },
+thunder: { label: '雷雨', temp: 15, hum: 88, aqi: 30, uv: 0, rainProb: 90, tmrMin: 9 },
+snow: { label: '雪', temp: -1, hum: 85, aqi: 15, uv: 1, rainProb: 40, tmrMin: -3 },
+fog: { label: '霧', temp: 10, hum: 95, aqi: 64, uv: 1, rainProb: 20, tmrMin: 4 }
+};
+const key = W[this.props.weather] ? this.props.weather : 'clear';
+const tod = ['day', 'night', 'dusk'].indexOf(this.props.time) >= 0 ? this.props.time : 'day';
+const base = W[key];
+const isNightT = tod === 'night';
+const w = Object.assign({}, base, { label: base.short || base.label, uv: tod === 'day' ? base.uv : 0 });
+const cel = tod === 'day' ? 'sun' : (tod === 'night' ? 'moon' : '');
+const scrim = 'linear-gradient(180deg, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 50%, rgba(4,6,10,0.42) 70%, rgba(4,6,10,0.7) 100%)';
+const deg = (n) => (n < 0 ? '−' + Math.abs(n) : String(n)) + '°';
+let aqiColor = '#8ff0b8';
+if (w.aqi > 150) aqiColor = '#ff9a9a';
+else if (w.aqi > 100) aqiColor = '#ffb46e';
+else if (w.aqi > 50) aqiColor = '#ffe07a';
+const moveMin = 18, moveGoal = 30;
+const vitality = Math.round(Math.min(1, moveMin / moveGoal) * 100);
+const circ = 2 * Math.PI * 36;
+const stress = 28;
+let stressLabel = 'リラックス';
+if (stress >= 80) stressLabel = '高い';
+else if (stress >= 60) stressLabel = 'やや高い';
+else if (stress >= 40) stressLabel = '普通';
+const battery = Math.max(0, Math.min(100, this.props.battery ?? 78));
+let batFill = 'linear-gradient(180deg, rgba(126,226,168,0.22) 0%, rgba(126,226,168,0.42) 100%)', batEdge = '', batText = '#c4f5d6';
+if (battery <= 20) { batFill = 'linear-gradient(180deg, rgba(242,139,139,0.24) 0%, rgba(242,139,139,0.46) 100%)'; batText = '#ffc4c4'; }
+else if (battery <= 50) { batFill = 'linear-gradient(180deg, rgba(245,215,110,0.22) 0%, rgba(245,215,110,0.42) 100%)'; batText = '#fbe7a6'; }
+return {
+tod: tod,
+cel: cel,
+hasCel: cel !== '',
+wx: key,
+hasWx: key !== 'clear',
+hasTint: tod !== 'day',
+scrim: scrim,
+label: w.label,
+tempText: deg(w.temp),
+hum: w.hum,
+aqi: w.aqi,
+aqiColor: aqiColor,
+uv: w.uv,
+iconSun: key === 'clear' && !isNightT,
+iconMoon: key === 'clear' && isNightT,
+iconCloud: key === 'partly' || key === 'overcast',
+iconRain: key === 'rain',
+iconSnow: key === 'snow',
+iconHaze: key === 'fog',
+iconThunder: key === 'thunder',
+vitality: vitality,
+moveMin: moveMin,
+vitDash: (circ * vitality / 100).toFixed(1) + ' ' + circ.toFixed(1),
+stress: stress,
+stressLabel: stressLabel,
+steps: '6,842',
+kcal: '312',
+hr: 72,
+battery: battery,
+batHeight: (96 * battery / 100).toFixed(1) + 'px',
+batFill: batFill,
+batEdge: batEdge,
+batText: batText
+};
+}
+}
+</script>
+</body>
+</html>

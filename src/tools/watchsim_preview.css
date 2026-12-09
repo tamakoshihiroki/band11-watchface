@@ -1,0 +1,12 @@
+  .preview .frame-wrap {
+    padding: 0;
+    border: 0;
+    border-radius: 106px;
+    box-shadow: 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  #frame {
+    width: 212px;
+    height: 520px;
+    border-radius: inherit;
+  }

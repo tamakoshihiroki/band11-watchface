@@ -1,0 +1,10 @@
+# 公式ファーム・抽出物・秘密情報は入れない
+*.fw.bin
+firmware/
+secrets/
+*.authkey
+.DS_Store
+node_modules/
+dist/
+build/
+*.face
