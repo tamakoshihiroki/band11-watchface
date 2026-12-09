@@ -5,7 +5,10 @@ project=$(cd "$(dirname "$0")/../.." && pwd)
 source_dir="$project/../WatchSim"
 revision=a13a0b8662bd46aaed96b200bab2d6c7663fdf30
 work="$project/build/watchsim-$revision"
-face="$project/src/phase0/app/lua"
+case "${1:-phase0}" in
+    phase0|steps) face="$project/src/${1:-phase0}/app/lua" ;;
+    *) echo '使い方: run_watchsim.sh [phase0|steps]' >&2; exit 2 ;;
+esac
 
 # 元のチェックアウトを保ったまま、確認した版を Band 11 用に設定する。
 mkdir -p "$work"

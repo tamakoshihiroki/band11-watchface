@@ -1,7 +1,13 @@
-name: 固定表示文字盤のビルド
+name: 検証用文字盤のビルド
 
 on:
   workflow_dispatch:
+    inputs:
+      variant:
+        description: ビルドする文字盤
+        type: choice
+        default: phase0
+        options: [phase0, steps]
 
 permissions:
   contents: read
@@ -11,9 +17,9 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -31,10 +37,12 @@ jobs:
           "EASYFACE_COMPILER=$(Join-Path $dir 'Compiler.exe')" >> $env:GITHUB_ENV
 
       - name: Build
-        run: python src/tools/build_phase0.py --compiler "$env:EASYFACE_COMPILER"
+        env:
+          FACE_VARIANT: ${{ inputs.variant }}
+        run: python src/tools/build_phase0.py --variant "$env:FACE_VARIANT" --compiler "$env:EASYFACE_COMPILER"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
-          name: band11-phase0
+          name: band11-${{ inputs.variant }}
           if-no-files-found: error
           path: dist/

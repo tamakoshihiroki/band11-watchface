@@ -33,6 +33,6 @@ python3 src/tools/build_phase0.py --project build/phase0/easyface
 
 EasyFace プロジェクトの DeviceType は 466、画面は1つ、Lua 部品は Shape 34 が1つ。通常画面だけを収録する。preview.png は固定表示版の WatchSim 出力。パッケージには、このプロジェクトの Lua ソースをそのまま使用する。
 
-Windows で EasyFace Gen2 4.23 を用意した場合は、同じルートで `python src/tools/build_phase0.py --compiler <Compiler.exeのパス>`。GitHub Actions では「固定表示文字盤のビルド」を手動実行する。成功時に artifact `band11-phase0` として .face と inspection.json を保存する。検査ではマジック、機種フラグ、ID、1画面、部品表と参照先の範囲、Lua ソースを照合する。実ファイルを Mac で再検査するコマンドは `python3 src/tools/build_phase0.py --verify <.faceのパス>`。実機候補とする前にプレビュー画像のデコード結果と部品データの内容も確認する。
+Windows で EasyFace Gen2 4.23 を用意した場合は、同じルートで `python src/tools/build_phase0.py --compiler <Compiler.exeのパス>`。GitHub Actions では「検証用文字盤のビルド」で phase0 を選んで手動実行する。成功時に artifact `band11-phase0` として .face と inspection.json を保存する。検査ではマジック、機種フラグ、ID、1画面、部品表と参照先の範囲、Lua ソースを照合する。実ファイルを Mac で再検査するコマンドは `python3 src/tools/build_phase0.py --verify <.faceのパス>`。実機候補とする前にプレビュー画像のデコード結果と部品データの内容も確認する。
 
 ビルド構成の参照元は [number-park-watchface](https://github.com/ljbatwh/number-park-watchface) のコミット 1bd554730f7beb71a251e397253887c89c98796e（GPL-3.0）。同リポジトリの Windows ワークフローを改変した .github/workflows/phase0.yml は同ライセンス。ライセンス全文は src/tools/LICENSE-NumberPark-GPL-3.0.txt。外部の EasyFace コンパイラーはここに同梱せず、CI でバージョンと配布 ZIP の SHA-256 を照合する。
