@@ -41,7 +41,7 @@ jobs:
           FACE_VARIANT: ${{ inputs.variant }}
         run: python src/tools/build_phase0.py --variant "$env:FACE_VARIANT" --compiler "$env:EASYFACE_COMPILER"
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: band11-${{ inputs.variant }}
           if-no-files-found: error
