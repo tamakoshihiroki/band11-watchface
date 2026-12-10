@@ -1,0 +1,5 @@
+    { name = "NOW C", key = "weatherCurrentTemperature", signed = true },
+    { name = "TODAY LOW C", key = "weatherTodayTemperatureMin", signed = true },
+    { name = "TMR LOW C", key = "weatherTomorrowTemperatureMin", signed = true },
+    { name = "TMR LOW F", key = "weatherTomorrowTemperatureMinFahrenheit", signed = true },
+    { name = "TMR HIGH C", key = "weatherTomorrowTemperatureMax", signed = true },

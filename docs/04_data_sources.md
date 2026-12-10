@@ -16,23 +16,23 @@
 ### 2.1 本プロジェクトで使うキー
 | 用途 | キー | 表示用 ID | 確認 |
 |---|---|---|---|
-| 歩数 | healthStepCount | 0821 | ✓ |
-| 歩数目標 / 達成率 | healthStepTarget / healthStepProgress | – / 1021 | |
-| 心拍 | healthHeartRate | 0822 | ✓ |
-| ストレス（0–100） | healthPressureIndex | 0826 | ✓ |
-| 中・高強度の活動時間 / 達成率 / 目標 | healthExerciseDuration / healthExerciseProgress / healthExerciseTarget | 0829 / 1029 / – | （推定） |
-| 睡眠時間 | healthSleepDuration / healthSleepDurationMinute | 0828 | |
+| 歩数 | healthStepCount | 0821 | ✓。Band 11 標準版でも歩行後に更新。生値 919296 を 256 で割ると表示値 3591 歩と一致（2026-12-09） |
+| 歩数目標 / 達成率 | healthStepTarget / healthStepProgress | – / 1021 | Band 11 標準版で両方受信。目標 7000 歩は Mi Fitness 設定と一致。3608 歩のとき達成率 51（整数％表示と整合、2026-12-09）。 |
+| 心拍 | healthHeartRate | 0822 | ✓。Band 11 標準版でも受信し、換算後の表示値 70 を確認（2026-12-09）。 |
+| ストレス（0–100） | healthPressureIndex | 0826 | ✓。Band 11 標準版でも受信し、換算後の表示値 36 を確認（2026-12-09）。 |
+| 中・高強度の活動時間 / 達成率 / 目標 | healthExerciseDuration / healthExerciseProgress / healthExerciseTarget | 0829 / 1029 / – | Band 11 標準版で3キーを受信。Mi Fitness「活動時間」18分／目標30分と一致し、達成率は60%（2026-12-09）。 |
+| 睡眠時間 | healthSleepDuration / healthSleepDurationMinute | 0828 | Band 11 標準版で前者は RAW 1801／1873。RAW × 60 ÷ 256 を最も近い分に丸めると、Mi Fitness の7時間2分／7時間19分と2例とも一致。後者は両日とも表示が --。両キーの単位・量子化・通知条件を定義する Band 11 向け公開仕様は未確認。 |
 | 睡眠スコア / 質 / 目標達成度 | healthSleepScore / healthSleepQuality / healthSleepTargetProgress | 1028 / 2028 / 1828 | |
-| 活力スコア（今日 / 7 日） | healthMiscTodayVitalityValue / healthMiscSevenDaysVitalityValue | （公式文字盤に選択肢なし） | |
+| 活力スコア（今日 / 7 日） | healthMiscTodayVitalityValue / healthMiscSevenDaysVitalityValue | （公式文字盤に選択肢なし） |Band 11 標準版で両方受信。今日 2、直近7日間 18 ともにオーナー確認済み（2026-12-09）。 |
 | 天気の種類 | weatherCurrentWeather（weatherCondition もあり） | 3031 | |
 | 気温 | weatherCurrentTemperature | 2031 | |
 | 湿度 | weatherCurrentHumidity | 2831 | |
 | AQI / レベル | weatherCurrentAirQualityIndex / weatherCurrentAirQualityLevel | 5031 / 5831 | |
-| UV | weatherCurrentUVIndex | 7831 | |
-| 降水確率 | weatherCurrentChanceOfRain | 6031 | |
-| 明日の最低 / 最高気温 | weatherTomorrowTemperatureMin / Max | 2033 / 1833 | |
-| 今日の最低 / 最高気温 | weatherTodayTemperatureMin / Max | 2032 / 1832 | |
-| 日の出 / 日の入り | weatherCurrentSunRise(Hour/Minute) / weatherCurrentSunSet(Hour/Minute) | 209031 系 | |
+| UV | weatherCurrentUVIndex | 7831 | 実機で1、本体のUV指数1と一致。 |
+| 降水確率 | weatherCurrentChanceOfRain | 6031 | 実機表示は --。LAST は --:--、観察中は未受信。 |
+| 明日の最低 / 最高気温 | weatherTomorrowTemperatureMin / Max | 2033 / 1833 | 最低は初回 --、LAST --:--（本体の予報は8℃）。Lua 比較版でも最低（摂氏・華氏）と最高（摂氏）はすべて --。標準数字部品の比較版では最低・最高ともに0、本体予報は8℃・14℃。0の意味は未確定。 |
+| 今日の最低 / 最高気温 | weatherTodayTemperatureMin / Max | 2032 / 1832 | 最低は Lua 版・標準数字部品とも7で、本体予報の7℃と一致。 |
+| 日の出 / 日の入り | weatherCurrentSunRise(Hour/Minute) / weatherCurrentSunSet(Hour/Minute) | 209031 系 | 時・分の4キーを受信し、06:39／16:28を表示。日の出・日の入りとも本体の天気アプリと一致。 |
 | バッテリー / 充電中 | systemStatusBattery / systemStatusCharge | 0841 / 1041 | ✓ / |
 
 ### 2.2 その他のキー（抜粋）
@@ -109,3 +109,21 @@ Band 11 公式文字盤の天気アイコンは 18 枚（区切り 0/1/2/4/5/6/7
 | ストレス | 傾向として（発熱・飲酒・寝不足でも上がる） |
 | 活力スコア | 心拍のみで計算。発熱などでも上がる |
 | 深い睡眠・レム睡眠の分数 | 数値は信用しない（深い睡眠を多めに出す傾向） |
+
+
+### 睡眠時間の単位の根拠（2026-12-09）
+
+Xiaomi の健康データ API には、日単位の睡眠統計 `com.xiaomi.sleep.statistic.total_duration` を整数の分とする定義がある。文字盤の Lua キーとの対応や変換式は同資料に記載されていない。[Xiaomi のデータ型定義・第7項](https://dev.mi.com/xiaomihyperos/documentation/detail?pId=2329)
+
+Band 9 のコミュニティ調査には `healthSleepDuration` の ID（0x2808）と値域（0～24）、数値を256倍で表す一般例がある。Band 11 標準版での睡眠キー固有の仕様を裏付ける資料としては扱わない。[4PDA の Band 9 文字盤調査](https://4pda.to/forum/index.php?showtopic=1092172&st=1920)
+
+仕様が裏付けられるまでは検証版で RAW を記録し、案Bの「睡眠6時間未満」表示に RAW < 1536 を採用しない。B の未受信は0分として扱わない。
+
+### Band 11 標準版の日別予報（FW 4.100.179、2026-12-10）
+
+[機種別公式 FAQ の天気 Q5–Q6](https://www.mi.com/global/support/faq/details/KA-731992/) は、Mi Fitness が気象情報を取得して同期し、Band 本体が7日間予報を表示することを説明している。手元の同版 OTA 内の vela_ap.bin を読み取り、次の文字列を確認した。以下の位置は展開した vela_ap.bin のファイル先頭からのおおよその位置。
+
+- 0xadbf77 付近：メッセージキューからの受信、Weather_WeatherID_DAILY_FORECAST、start renew forecast daily、都市とリスト件数のログ。現在天気と時間別予報には別のメッセージ名がある。
+- 0x99de38 付近：parse_protobuf、renew_forecast_daily、get_city_data_by_key、fill_event_forecast_data、update_watchface_weather_data。
+- 0xad854f 付近：/data/app/weather/database.db、citykey、wdata2。DB の形式、レコード構造、日付の選択方法は未確定。
+- 調査済み dataman キー一覧には翌日の最高・最低（摂氏・華氏）がある。明後日専用キーと日付を指定する Lua API は今回確認できなかった。ネイティブの処理名は Lua API の証拠にはならない。今回確認したものは静的な文字列で、関数の呼び出し順やウォッチフェイスへの転送項目の定義ではない。

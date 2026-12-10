@@ -5,7 +5,14 @@ project=$(cd "$(dirname "$0")/../.." && pwd)
 source_dir="$project/../WatchSim"
 revision=a13a0b8662bd46aaed96b200bab2d6c7663fdf30
 work="$project/build/watchsim-$revision"
-face="$project/src/phase0/app/lua"
+case "${1:-phase0}" in
+    phase0|steps|pages|goals|health) face="$project/src/${1:-phase0}/app/lua" ;;
+    vitality|exercise|sleep)
+        python3 "$project/src/tools/build_steps_touch.py" --variant "$1"
+        face="$project/build/steps/$1"
+        ;;
+    *) echo '使い方: run_watchsim.sh [phase0|steps|pages|goals|health|vitality|exercise|sleep]' >&2; exit 2 ;;
+esac
 
 # 元のチェックアウトを保ったまま、確認した版を Band 11 用に設定する。
 mkdir -p "$work"

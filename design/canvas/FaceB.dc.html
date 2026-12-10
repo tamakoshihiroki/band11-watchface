@@ -89,8 +89,7 @@ body{margin:0}
 <circle cx="48" cy="48" r="42" fill="none" stroke="#9ef0a9" stroke-width="9" stroke-linecap="round" stroke-dasharray="{{vitDash}}" transform="rotate(-90 48 48)"></circle>
 </svg>
 <div style="position: absolute; inset: 0px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9ef0a9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="1.6" fill="#9ef0a9"></circle><path d="M4 17l5 1l.75 -1.5"></path><path d="M15 21l0 -4l-4 -3l1 -6"></path><path d="M7 12l0 -3l5 -1l3 3l3 1"></path></svg>
-<span style="font-size: 13px; font-weight: 700; line-height: 16px">運動</span>
+<span style="font-family:Outfit,sans-serif;font-size:{{scoreSize}}px;font-weight:550">{{score}}</span>
 </div>
 </div>
 <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
@@ -131,7 +130,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"weather":{"editor":"enum","options":["clear","partly","overcast","rain","thunder","snow","fog"],"default":"clear"},"time":{"editor":"enum","options":["day","night","dusk"],"default":"day"},"battery":{"editor":"range","min":0,"max":100,"step":1,"unit":"%","default":78},"stress":{"editor":"range","min":1,"max":99,"step":1,"default":28},"sleep":{"editor":"range","min":3,"max":10,"step":0.5,"unit":"時間","default":5.5},"move":{"editor":"range","min":0,"max":100,"step":5,"unit":"%","default":60},"$preview":{"width":212,"height":520}}'>
+<script type="text/x-dc" data-dc-script data-props='{"weather":{"editor":"enum","options":["clear","partly","overcast","rain","thunder","snow","fog"],"default":"clear"},"time":{"editor":"enum","options":["day","night","dusk"],"default":"day"},"battery":{"editor":"range","min":0,"max":100,"step":1,"unit":"%","default":78},"stress":{"editor":"range","min":1,"max":99,"step":1,"default":28},"sleep":{"editor":"range","min":3,"max":10,"step":0.5,"unit":"時間","default":5.5},"score":{"editor":"range","min":0,"max":200,"step":1,"unit":"点","default":18},"$preview":{"width":212,"height":520}}'>
 class Component extends DCLogic {
 renderVals() {
 const W = {
@@ -156,7 +155,8 @@ let tagText = '', tagColor = '#ffffff';
 if (w.rainProb >= 50) { tagText = '傘を持っていこう'; tagColor = '#8fd3ff'; }
 else if (w.tmrMin <= 5) { tagText = '明日は冷える'; tagColor = '#b9d4ff'; }
 else if (w.uv >= 6) { tagText = '日焼け止めを'; tagColor = '#ffc46e'; }
-const vitality = Math.max(0, Math.min(100, this.props.move ?? 60));
+const score = this.props.score ?? 18;
+const vitality = Math.max(0, Math.min(100, score));
 const hour = tod === 'night' ? 22 : (tod === 'dusk' ? 17 : 10);
 const sleepH = this.props.sleep ?? 5.5;
 const steps = 6842, goal = 8000;
@@ -172,7 +172,7 @@ let healthTagText = '', healthTagColor = '#ffffff';
 if (hour >= 22) { healthTagText = 'そろそろ寝る準備'; healthTagColor = '#c9adff'; }
 else if (stress >= 60) { healthTagText = '深呼吸しよう'; healthTagColor = '#ffb46e'; }
 else if (sleepH < 6) { healthTagText = '今夜は早めに寝よう'; healthTagColor = '#c9adff'; }
-else if (vitality < 50) { healthTagText = 'あと少し歩こう'; healthTagColor = '#9ef0a9'; }
+
 const battery = Math.max(0, Math.min(100, this.props.battery ?? 78));
 let batFill = 'linear-gradient(180deg, rgba(126,226,168,0.22) 0%, rgba(126,226,168,0.42) 100%)', batText = '#c4f5d6';
 if (battery <= 20) { batFill = 'linear-gradient(180deg, rgba(242,139,139,0.24) 0%, rgba(242,139,139,0.46) 100%)'; batText = '#ffc4c4'; }
@@ -201,7 +201,7 @@ iconRain: key === 'rain',
 iconSnow: key === 'snow',
 iconHaze: key === 'fog',
 iconThunder: key === 'thunder',
-vitDash: (cOut * vitality / 100).toFixed(1) + ' ' + cOut.toFixed(1),
+score, scoreSize: [48,48,37,28,23][String(score).length-1], vitDash: (cOut * vitality / 100).toFixed(1) + ' ' + cOut.toFixed(1),
 stepDash: (cIn * stepPct).toFixed(1) + ' ' + cIn.toFixed(1),
 stepWidth: (stepPct * 100).toFixed(0) + '%',
 stressLabel: stressLabel,
