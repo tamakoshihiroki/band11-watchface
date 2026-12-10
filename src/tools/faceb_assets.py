@@ -55,9 +55,8 @@ def generate(folder):
             ('d',26,32,650,'0123456789/'),('h',33,40,600,'0123456789-'),('s',54,62,600,'0123456789-'),('m',37,46,550,'0123456789'),('n',28,36,550,'0123456789'),('q',23,30,550,'0123456789')]:
         for ch in chars:
             text(prefix+str(ord(ch)),ch,px,h,weight,prefix=='d')
-    for level,color in enumerate([(196,245,214),(255,228,163),(255,184,184)]):
-        for ch in '0123456789%-':
-            text('b'+str(level)+str(ord(ch)),ch,27,33,600,color=color)
+    for ch in '0123456789-':
+        text('b'+str(ord(ch)),ch,22,26,600)
     for i,day in enumerate('日月火水木金土',1):
         text('wd'+str(i),day+'曜日',26,32,650,True)
     for name,title in [('clear','晴れ'),('partly','曇り'),('overcast','くもり'),('rain','雨'),('snow','雪'),('thunder','雷雨'),('fog','霧'),('unknown','--')]:
@@ -72,15 +71,11 @@ def generate(folder):
     for svg in re.findall(r'<svg[^>]+>.*?</svg>',template,re.S):
         if 'fill="#ff8f8f"' in svg: icons['heart']=svg
         elif 'stroke="#8fd3ff"' in svg: icons['foot']=svg
-    # 横長の外枠・突出した端子・充電セルをそれぞれ実寸で描く。
-    battery = Image.new("L", (34*4, 19*4))
+    battery = Image.new("L", (56*4, 28*4))
     pen = ImageDraw.Draw(battery)
-    pen.rounded_rectangle((2, 4, 116, 71), radius=13, outline=255, width=10)
-    pen.rounded_rectangle((119, 23, 134, 52), radius=4, fill=255)
-    for level, color in enumerate([(196,245,214),(255,228,163),(255,184,184)]):
-        mask = battery.copy()
-        ImageDraw.Draw(mask).rounded_rectangle((18, 20, (99, 63, 32)[level], 55), radius=3, fill=255)
-        save("ibat"+str(level), mask.resize((34,19),Image.Resampling.LANCZOS), color)
+    pen.rounded_rectangle((2, 2, 202, 109), radius=19, outline=255, width=8)
+    pen.rounded_rectangle((207, 36, 222, 75), radius=5, fill=255)
+    save("ibat", battery.resize((56,28),Image.Resampling.LANCZOS), opacity=215)
     for name,svg in icons.items():
         svg=svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ',1)
         with pymupdf.open(stream=svg.encode(),filetype='svg') as doc:

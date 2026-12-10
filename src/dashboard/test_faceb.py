@@ -7,7 +7,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 root = Path(__file__).resolve().parents[2]
 out = root / "build/face-b"
-data = (out / "band11-face-b-weather.face").read_bytes()
+data = (out / "band11-face-b-footprints.face").read_bytes()
 sim = next((root/"build").glob("watchsim-*/build/cmake/sim_server"))
 with tempfile.TemporaryDirectory() as tmp:
     folder = Path(tmp)
@@ -33,8 +33,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 ("systemStatusBattery",78)]:
         commands.append(f"INJECT_INT {k} {v}")
     commands += ["TICK 80","FRAME"]
-    tests = [("healthPressureIndex",80,(20,265,192,295)),("healthMiscSevenDaysVitalityValue",120,(14,300,110,396)),
-             ("weatherCurrentTemperature",-3,(0,46,212,103)),("systemStatusBattery",15,(30,460,182,495)),
+    tests = [("healthPressureIndex",80,(20,407,192,436)),("healthMiscSevenDaysVitalityValue",120,(14,300,110,396)),
+             ("weatherCurrentTemperature",-3,(0,46,212,103)),("systemStatusBattery",15,(82,481,127,505)),
+             ("systemStatusBattery",100,(82,481,127,505)),("systemStatusBattery",0,(82,481,127,505)),
              ("weatherCurrentWeather",3,(0,46,212,103)),("healthStepCount",0,(120,380,201,394))]
     for k,v,_ in tests: commands.extend([f"INJECT_INT {k} {v}","TICK 80","FRAME"])
     script2=folder/"evening.lua"
@@ -62,10 +63,9 @@ with tempfile.TemporaryDirectory() as tmp:
     Image.composite(frames[0],Image.new("RGB",mask.size,"#141414"),mask).save(out/"watchsim.png")
     Image.composite(frames[-1],Image.new("RGB",mask.size,"#141414"),mask).save(out/"evening-clear.png")
     Image.composite(frames[-2],Image.new("RGB",mask.size,"#141414"),mask).save(out/"evening-cloud.png")
-    # 夕方92%の塗りの上端と下端、昼78%の底が同じ緑になる。
-    for frame,points in [(frames[-2],[(80,433),(110,505)]),(frames[0],[(110,505)])]:
-        for xy in points:
-            assert frame.getpixel(xy)==(33,105,73), (xy,frame.getpixel(xy))
     for i,(key,_,box) in enumerate(tests):
+        if key == "systemStatusBattery":
+            changed=ImageChops.difference(frames[i],frames[i+1]).getbbox()
+            assert changed and changed[0]>=82 and changed[1]>=481 and changed[2]<=127 and changed[3]<=505,changed
         assert ImageChops.difference(frames[i].crop(box),frames[i+1].crop(box)).getbbox(),(key,run.stderr[-1400:])
     print("案Bの描画・更新 OK",len(data))
