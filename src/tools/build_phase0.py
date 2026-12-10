@@ -44,7 +44,7 @@ def prepare(folder, face=FACES["phase0"]):
     return path
 
 
-def inspect(data, face=FACES["phase0"]):
+def inspect(data, face=FACES["phase0"], *, source=None):
     if not 256 <= len(data) <= 3_500_000 or data[:4] != bytes.fromhex("5aa53412"):
         raise ValueError("Gen2 ヘッダーまたはサイズが不正")
     device, = struct.unpack_from("<I", data, 16)
@@ -53,7 +53,8 @@ def inspect(data, face=FACES["phase0"]):
         raise ValueError("機種フラグ、プレビュー位置、または画面数が想定外")
     if data[40:58] != face.face_id.encode().ljust(18, b"\0"):
         raise ValueError("文字盤 ID が不一致")
-    source = (face.source / "app/lua/main.lua").read_bytes()
+    if source is None:
+        source = (face.source / "app/lua/main.lua").read_bytes()
     entries = []
     # 単一画面ヘッダーの各ブロックに対して、16バイトの部品レコードを照合。
     for block in range(10):

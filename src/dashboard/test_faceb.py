@@ -1,0 +1,71 @@
+"""梱包済みの案Bを展開し、原画と同じ入力で描画する。"""
+import struct
+import subprocess
+import tempfile
+from pathlib import Path
+from PIL import Image, ImageChops, ImageDraw
+
+root = Path(__file__).resolve().parents[2]
+out = root / "build/face-b"
+data = (out / "band11-face-b-weather.face").read_bytes()
+sim = next((root/"build").glob("watchsim-*/build/cmake/sim_server"))
+with tempfile.TemporaryDirectory() as tmp:
+    folder = Path(tmp)
+    count, table = struct.unpack_from("<II",data,0xd8)
+    for i in range(count):
+        _,_,offset,size = struct.unpack_from("<IIII",data,table+16*i)
+        block = data[offset:offset+size]
+        header = 20+block[3]
+        name = Path(block[20:header].decode()).name
+        if name in ("day.bin", "evening.bin", "night.bin"):
+            assert struct.unpack_from("<I", block, header)[0] == 10 | (212 << 10) | (520 << 21)
+            assert len(block) - header == 4 + 1024 + 212*520
+        if name.endswith(".lua"):
+            (folder/"main.lua").write_bytes(b"utf8=nil\n"+block[header:])
+        else:
+            (folder/name).write_bytes(block[header:])
+    script = folder/"date.lua"
+    script.write_text('os.date=function() return {year=2026,month=11,day=15,wday=1,hour=10,min=9} end')
+    commands = [f"DOFILE {script}","INJECT_INT timeMinute 9"]
+    for k,v in [("weatherCurrentWeather",0),("weatherCurrentTemperature",18),("weatherCurrentUVIndex",7),
+                ("healthSleepDuration",5),("healthHeartRate",72),("healthPressureIndex",28),
+                ("healthStepCount",6842),("healthStepTarget",8000),("healthMiscSevenDaysVitalityValue",18),
+                ("systemStatusBattery",78)]:
+        commands.append(f"INJECT_INT {k} {v}")
+    commands += ["TICK 80","FRAME"]
+    tests = [("healthPressureIndex",80,(20,265,192,295)),("healthMiscSevenDaysVitalityValue",120,(14,300,110,396)),
+             ("weatherCurrentTemperature",-3,(0,46,212,103)),("systemStatusBattery",15,(30,460,182,495)),
+             ("weatherCurrentWeather",3,(0,46,212,103)),("healthStepCount",0,(120,380,201,394))]
+    for k,v,_ in tests: commands.extend([f"INJECT_INT {k} {v}","TICK 80","FRAME"])
+    script2=folder/"evening.lua"
+    script2.write_text('os.date=function() return {year=2026,month=12,day=10,wday=5,hour=16,min=23} end')
+    commands.append(f"DOFILE {script2}")
+    for k,v in [("weatherCurrentSunRiseHour",6),("weatherCurrentSunRiseMinute",39),
+                ("weatherCurrentSunSetHour",16),("weatherCurrentSunSetMinute",28),
+                ("weatherCurrentWeather",1),("weatherCurrentTemperature",8),("healthPressureIndex",28),
+                ("healthHeartRate",71),("healthMiscSevenDaysVitalityValue",25),("systemStatusBattery",92),
+                ("healthSleepDuration",7),("healthStepCount",4400),("timeMinute",23)]:
+        commands.append(f"INJECT_INT {k} {v}")
+    commands+=["TICK 80","FRAME"]
+    commands.extend(["INJECT_INT weatherCurrentWeather 0","TICK 80","FRAME"])
+    examples = [("evening-overcast",2),("evening-rain",3),("evening-thunder",4),
+                ("evening-snow",6),("evening-fog",18)]
+    for _, code in examples:
+        commands.extend([f"INJECT_INT weatherCurrentWeather {code}","TICK 80","FRAME"])
+    run=subprocess.run([sim,folder,tmp+"/","0"],input=("\n".join(commands+["QUIT"])+"\n").encode(),capture_output=True,check=True)
+    frames=[Image.frombytes("RGBA",(212,520),part[:440960]).convert("RGB") for part in run.stdout.split(b"FRAME 440960\n")[1:]]
+    assert len(frames)==len(tests)+3+len(examples),run.stderr[-2000:]
+    mask=Image.new("L",(212,520));ImageDraw.Draw(mask).rounded_rectangle((0,0,211,519),106,fill=255)
+    for (name,_), frame in zip(examples, frames[-len(examples):]):
+        Image.composite(frame,Image.new("RGB",mask.size,"#141414"),mask).save(out/(name+".png"))
+    frames = frames[:-len(examples)]
+    Image.composite(frames[0],Image.new("RGB",mask.size,"#141414"),mask).save(out/"watchsim.png")
+    Image.composite(frames[-1],Image.new("RGB",mask.size,"#141414"),mask).save(out/"evening-clear.png")
+    Image.composite(frames[-2],Image.new("RGB",mask.size,"#141414"),mask).save(out/"evening-cloud.png")
+    # 夕方92%の塗りの上端と下端、昼78%の底が同じ緑になる。
+    for frame,points in [(frames[-2],[(80,433),(110,505)]),(frames[0],[(110,505)])]:
+        for xy in points:
+            assert frame.getpixel(xy)==(33,105,73), (xy,frame.getpixel(xy))
+    for i,(key,_,box) in enumerate(tests):
+        assert ImageChops.difference(frames[i].crop(box),frames[i+1].crop(box)).getbbox(),(key,run.stderr[-1400:])
+    print("案Bの描画・更新 OK",len(data))

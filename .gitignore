@@ -8,3 +8,7 @@ node_modules/
 dist/
 build/
 *.face
+
+# ローカルの生成キャッシュと素材の作業用コピー
+__pycache__/
+/generated_images/
