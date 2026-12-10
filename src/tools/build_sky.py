@@ -158,7 +158,7 @@ def main():
     if args.dashboard:
         face_id = "836419281"
     if args.face_b:
-        face_id = "836419289"
+        face_id = "836419292"
     data = bytearray(base[:0x110])
     data[40:58] = face_id.encode().ljust(18, b"\0")
     data[104:164] = (b"Band11 Face B" if args.face_b else b"Band11 Sky").ljust(60, b"\0")
@@ -206,7 +206,7 @@ def main():
     if args.dashboard:
         filename = "band11-dashboard-vitality.face"
     if args.face_b:
-        filename = "band11-face-b-weather.face"
+        filename = "band11-face-b-footprints.face"
     (out / filename).write_bytes(data)
 
 

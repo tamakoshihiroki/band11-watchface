@@ -40,24 +40,24 @@ local function row(maximum)
     end
 end
 picture()("scrim",0,0)
-local water=rect(0,520,212,1,0,"#216949",255)
 local weather_icon,weather_name=picture(),picture()
 local temperature=row(5)
 local time_text,date_text=row(5),row(5)
 local weekday=picture()
 local ring=picture()
 local score_text=row(5)
-local stress_dot=rect(61,275,8,8,5,"#aaaaaa",255)
+local stress_y=407
+local stress_dot=rect(61,stress_y+10,8,8,5,"#aaaaaa",255)
 local stress_word=picture()
 picture()("iheart",112,324)
 local heart_text=row(3)
 local unit=picture()
-picture()("ifoot",115,368)
-picture()("steps",137,357)
+picture()("ifoot",112,357)
+picture()("steps",144,357)
 rect(115,389,76,6,3,"#8fd3ff",51)
 local progress=rect(115,389,1,6,3,"#8fd3ff",255)
-local bat_icon=picture()
-local bat_text=row(4)
+picture()("ibat",78,479)
+local bat_text=row(3)
 local function capsule(y,opa)
     local bg=rect(0,y,1,35,17,"#000000",opa)
     local dot=rect(0,y+13,8,8,4,"#ffffff",255)
@@ -74,7 +74,7 @@ local function capsule(y,opa)
         text(name,x+23,y+3)
     end
 end
-local weather_hint,health_hint=capsule(105,135),capsule(407,150)
+local weather_hint,health_hint=capsule(105,135),capsule(439,150)
 local v={}
 local current_hour,current_band
 local function metrics()
@@ -110,7 +110,7 @@ local function metrics()
     local cat=not s and 0 or s<40 and 1 or s<60 and 2 or s<80 and 3 or 4
     stress_dot:set {bg_color=({"#aaaaaa","#c9adff","#ffe07a","#ffb46e","#ff9a9a"})[cat+1]}
     local sx=(212-widths["str"..cat]-14)//2
-    stress_dot:set {x=sx}; stress_word("str"..cat,sx+14,265)
+    stress_dot:set {x=sx}; stress_word("str"..cat,sx+14,stress_y)
     local heart=chars("h",tostring(v.hr or "--"))
     local hw=0
     for _,key in ipairs(heart) do hw=hw+widths[key] end
@@ -118,18 +118,7 @@ local function metrics()
     local stepw=v.steps and math.min(76,math.floor(76*v.steps/(v.target or 8000)+0.5)) or 0
     if stepw>0 then progress:set {w=stepw}; progress:clear_flag(lvgl.FLAG.HIDDEN)
     else progress:add_flag(lvgl.FLAG.HIDDEN) end
-    local b=v.battery or 0
-    local level=b>50 and 0 or b>20 and 1 or 2
-    local fill=({"#216949","#77601e","#843a36"})[level+1]
-    local height=math.floor(96*b/100+0.5)
-    water:set {y=520-height,h=math.max(height,1),bg_color=fill,bg_opa=height>0 and 255 or 0}
-    local parts=chars("b"..level,tostring(v.battery or "--").."%")
-    local bw=0
-    for _,key in ipairs(parts) do bw=bw+widths[key] end
-    local icon="ibat"..level
-    local left=(212-widths[icon]-5-bw)//2
-    bat_icon(icon,left,460)
-    bat_text(parts,left+widths[icon]+5+bw/2,453,0)
+    bat_text(chars("b",tostring(v.battery or "--")),103.5,480,0)
     if v.rain and v.rain>=50 then weather_hint("rainhint","#8fd3ff")
     elseif v.low and v.low<=5 then weather_hint("cold","#b9d4ff")
     elseif current_band=="day" and v.uv and v.uv>=6 then weather_hint("uv","#ffc46e")
