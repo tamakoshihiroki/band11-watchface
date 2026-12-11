@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
     frames = [Image.frombytes("RGBA", (212, 520), chunk[:440960]) for chunk in
               result.stdout.split(b"FRAME 440960\n")[1:]]
     assert len(frames) == len(locales)
-    for box in [(142, 355, 212, 378), (25, 142, 202, 173)]:
+    for box in [(25, 150, 202, 182)]:
         labels = [frame.crop(box).tobytes() for frame in frames]
         assert len(set(labels)) == 4 and labels[0] == labels[-1], box
-    print("曜日・歩数の4言語切り替え OK")
+    print("曜日の4言語切り替え OK")

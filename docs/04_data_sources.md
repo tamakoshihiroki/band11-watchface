@@ -131,3 +131,11 @@ Band 9 のコミュニティ調査には `healthSleepDuration` の ID（0x2808�
 追加調査：open-vela の[天気サンプルの実装](https://github.com/open-vela/packages_fe_examples/blob/52e835b9e4826d45d55db7e4304d62e9e5707e80/weather/src/pages/index/index.ux#L154-L181)の週間予報は固定データ。コメント内の外部API例も現在天気用。同期済みの本体予報をLuaから読む実装例はここにはない。
 
 同期時の通知を調べる独立版 836419297（forecast-sync）は現在値、今日と明日の最低・最高を一画面に並べる。# はその起動中の購読コールバック回数。初回配信も数える。スマホ再接続前後で表示を比較し、観測時点の本体予報と照合する。-- #0、INVALID、0 C を区別する。実機結果は未取得。
+
+#### 2026-12-11 公開仕様・実装の再照合（実機試験なし）
+
+- Mi-Create の [sources.json（d7aa9e6）](https://github.com/ooflet/Mi-Create/blob/d7aa9e682d43a2454363dbaaba809125901f7b06/src/data/sources.json) では翌日最高 1833・最低 2033 は Band 8 Pro、Band 9 Pro、Watch S3 等の FPRJ 用ID。Band 10標準の定義には両IDがなく、Band 11の機種別項目もない。上表のIDは機種横断の候補値として扱う。
+- [Gadgetbridge の XiaomiWeatherService.sendDailyForecast](https://codeberg.org/Freeyourgadget/Gadgetbridge/src/branch/master/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiWeatherService.java) は今日を先頭に、続く最大6日を ForecastEntries として送信。各日の temperatureRange.from に最高、to に最低を入れる。Xiaomi系通信の第三者実装であり、Band 11文字盤に対するLua APIの定義ではない。
+- [XiaomiのVela JS天気チュートリアル](https://iot.mi.com/vela/quickapp/en/guide/start/data-fetch.html) は外部サービスの現在天気を取得する例。今回確認した公開資料には、Band 11標準のLuaから同期済みの日別予報を読む仕様や、翌日の両キーの配信条件・欠損値の定義を確認できなかった。「明日は冷える」の入力は実機で本体予報との一致が確認できるまで未検証。
+
+2026-12-11 の版照合。Global版 4.200.086 は[配信報告（2026-11-16）](https://www.smartwatchspecifications.com/xiaomi-smart-band-11-global-version-received-its-first-ota-update/)あり。[公開アーカイブの索引](https://hrk666666.github.io/firmware-archives-public/data.json)（生成日時 2026-12-10 17:03 UTC）には同版の登録がなく、q66cn 標準版は 4.100.179 / 4.100.139。Global版の解析用パッケージは未取得。上記のキー文字列・処理名は q66cn 4.100.179 での観察に限る。

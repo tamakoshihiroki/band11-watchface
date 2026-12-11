@@ -4,7 +4,7 @@ import struct
 import tempfile
 from pathlib import Path
 
-from faceb_languages import FONTS, LABELS
+from faceb_languages import FONTS, LABELS, REMAINING
 
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -60,12 +60,32 @@ def generate(folder, lang="ja"):
         width=max(1,round(font.getlength(string)/4))
         mask=Image.new("L",(width*4,height*4))
         ImageDraw.Draw(mask).text((0,(height*4-asc-desc)//2+asc),string,font=font,fill=255,anchor="ls")
-        save(name,mask.resize((width,height),Image.Resampling.LANCZOS),color)
+        mask=mask.resize((width,height),Image.Resampling.LANCZOS)
+        if name == "c58":
+            # 数字のインク領域は y=16..74、コロンは y=38..74。
+            centered = Image.new("L", mask.size)
+            centered.paste(mask, (0, -11))
+            mask = centered
+        if name.startswith("tempdigit"):
+            cell = Image.new("L", (27, 55))
+            if string == "-":
+                mask = mask.resize((10,55),Image.Resampling.LANCZOS)
+                cell.paste(mask,(17,0))
+            else:
+                cell.paste(mask, ((27-width)//2, 0))
+            mask = cell
+        save(name,mask,color)
 
     for prefix,px,h,weight,chars in [('c',83,88,450,'0123456789:'),('t',60,65,500,'0123456789−°-'),('u',36,46,550,'0123456789−°-'),
             ('d',26,32,650,'0123456789/'),('h',33,40,600,'0123456789-'),('s',54,62,600,'0123456789-'),('m',37,46,550,'0123456789'),('n',28,36,550,'0123456789'),('q',23,30,550,'0123456789')]:
         for ch in chars:
             text(prefix+str(ord(ch)),ch,px,h,weight,prefix=='d')
+    for ch in '0123456789-':
+        text('tempdigit'+str(ord(ch)),ch,40,55,550)
+    text('celsius','°C',21,26,550)
+    for ch in '0123456789,-':
+        text('step'+str(ord(ch)),ch,25,32,600)
+        text('smallstep'+str(ord(ch)),ch,16,32,600)
     for ch in '0123456789-':
         text('b'+str(ord(ch)),ch,22,26,600)
     for i,day in enumerate(labels["days"],1):
@@ -76,9 +96,13 @@ def generate(folder, lang="ja"):
     text('bpm','bpm',18,23,400,True)
     for i,(s,col) in enumerate(zip(labels["stress"],['aaaaaa','c9adff','ffe07a','ffb46e','ff9a9a'])):
         text('str'+str(i),s,22,29,700,cjk,tuple(bytes.fromhex(col)))
-    for name,s,col in zip(("rainhint","cold","bed","relax","sleep","uv"),labels["hints"],
-                          ("8fd3ff","b9d4ff","c9adff","ffb46e","c9adff","ffc46e")):
+    for name,s,col in zip(("rainhint","cold","hot","bed","relax","sleep","uv"),labels["hints"],
+                          ("8fd3ff","b9d4ff","ffb46e","c9adff","ffb46e","c9adff","ffc46e")):
         text(name,s,22 if cjk else 19,29,700,cjk,tuple(bytes.fromhex(col)))
+    for key, title in zip(("leftprefix","leftunit"), REMAINING[lang]):
+        text(key,title,20,29,650,cjk,(143,211,255))
+    for digit in "0123456789":
+        text("left"+str(ord(digit)),digit,22,29,650,False,(143,211,255))
     icons=dict(re.findall(r'value="{{icon(\w+)}}"[^>]*>\s*(<svg.*?</svg>)',template,re.S))
     for svg in re.findall(r'<svg[^>]+>.*?</svg>',template,re.S):
         if 'fill="#ff8f8f"' in svg: icons['heart']=svg
@@ -95,6 +119,8 @@ def generate(folder, lang="ja"):
         mask=Image.frombytes('RGBA',(pix.width,pix.height),pix.samples).getchannel('A')
         w=int(re.search('width="(\\d+)"',svg)[1])
         match=re.search(r'stroke="#([0-9a-fA-F]{6})"',svg)
+        if name in ("Cloud","Rain","Snow","Thunder","Haze","Sun","Moon"):
+            save("small"+name,mask.resize((w,w),Image.Resampling.LANCZOS).resize((34,34),Image.Resampling.LANCZOS))
         save('i'+name,mask.resize((w,w),Image.Resampling.LANCZOS),tuple(bytes.fromhex(match[1])) if match else (255,255,255))
     # 原画の暗幕。全面を一枚のパレット画像として描画する。
     stops=[(0,0,0,0,26),(.13,4,6,10,102),(.24,4,6,10,40),(.38,4,6,10,98),(.5,4,6,10,85),(.7,4,6,10,107),(1,4,6,10,179)]
@@ -113,7 +139,7 @@ def generate(folder, lang="ja"):
 def generate_multilingual(folder):
     files, sizes = generate(folder, "ja")
     labels = [name for name in files if name.startswith(("wd","wclear","wpartly","wovercast","wrain","wsnow","wthunder","wfog","wunknown","str"))
-              or name[:-4] in ("steps","rainhint","cold","bed","relax","sleep","uv")]
+              or name[:-4] in ("leftprefix","leftunit","steps","rainhint","cold","hot","bed","relax","sleep","uv")]
     tables = []
     aliases = []
     identical = {(folder/name).read_bytes(): name[:-4] for name in labels}
