@@ -36,10 +36,10 @@ with tempfile.TemporaryDirectory() as tmp:
                 ("systemStatusBattery",78)]:
         commands.append(f"INJECT_INT {k} {v}")
     commands += ["TICK 80","FRAME"]
-    tests = [("healthPressureIndex",48,(20,407,192,436)),("healthPressureIndex",80,(20,407,192,436)),("healthMiscSevenDaysVitalityValue",120,(14,300,110,396)),
+    tests = [("healthPressureIndex",80,(0,439,212,474)),("healthPressureIndex",28,(0,439,212,474)),("healthMiscSevenDaysVitalityValue",120,(6,324,102,420)),
              ("weatherCurrentTemperature",-3,(0,46,212,103)),("systemStatusBattery",15,(82,481,127,505)),
              ("systemStatusBattery",100,(82,481,127,505)),("systemStatusBattery",0,(82,481,127,505)),
-             ("weatherCurrentWeather",3,(0,46,212,103)),("healthStepCount",0,(120,380,201,394))]
+             ("weatherCurrentWeather",3,(0,46,212,103)),("healthStepCount",0,(134,330,208,362))]
     for k,v,_ in tests: commands.extend([f"INJECT_INT {k} {v}","TICK 80","FRAME"])
     script2=folder/"evening.lua"
     script2.write_text('os.date=function() return {year=2026,month=12,day=10,wday=5,hour=16,min=23} end')
@@ -73,3 +73,15 @@ with tempfile.TemporaryDirectory() as tmp:
             assert changed and changed[0]>=82 and changed[1]>=481 and changed[2]<=127 and changed[3]<=505,changed
         assert ImageChops.difference(frames[i].crop(box),frames[i+1].crop(box)).getbbox(),(key,run.stderr[-1400:])
     print("案Bの描画・更新 OK",len(data))
+    if (folder/"leftprefix.bin").exists():
+        # Compare the health hint area only, independently of progress bar updates.
+        commands = [f"DOFILE {script}", "INJECT_INT timeMinute 9", "INJECT_INT healthSleepDuration 7",
+                    "INJECT_INT healthPressureIndex 28", "INJECT_INT healthStepTarget 7000"]
+        for steps in (6499,6500,6620,6999,7000):
+            commands.extend([f"INJECT_INT healthStepCount {steps}", "TICK 80", "FRAME"])
+        result = subprocess.run([sim,folder,tmp+"/","0"],input=("\n".join(commands+["QUIT"])+"\n").encode(),
+                                capture_output=True,check=True)
+        crops = [Image.frombytes("RGBA",(212,520),part[:440960]).crop((0,439,212,474)).tobytes()
+                 for part in result.stdout.split(b"FRAME 440960\n")[1:]]
+        assert len(crops)==5 and crops[0]==crops[4] and len(set(crops))==4
+        print("残り501・500・380・1・0歩の表示切替 OK")

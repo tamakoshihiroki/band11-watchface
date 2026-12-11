@@ -86,11 +86,11 @@ def main():
             script = script.replace("math.min(100,v.week or 0)", "(math.min(100,v.week or 0)//5*5)")
             sizes += (ROOT/"src/dashboard/band_locale.lua.inc").read_text()
             script = script.replace("if last~=name", "name=translated_asset(name)\n            if last~=name")
-            script = script.replace('picture()("steps",144,357)', 'local steps_label=picture()')
-            script = script.replace("current_hour,current_band=t.hour,band", 'refresh_language()\n    steps_label("steps",144,357)\n    current_hour,current_band=t.hour,band')
+            script = script.replace("current_hour,current_band=t.hour,band", 'refresh_language()\n    current_hour,current_band=t.hour,band')
         else:
             ui_files, sizes = generate_faceb(app, args.lang)
         script = script.replace('bg_color = "#73372d", bg_opa = 51', 'bg_color = "#24354c", bg_opa = 34')
+        sizes += "local select_weather_hint = (function()\n" + (ROOT/"src/logic/weather_hint.lua").read_text() + "end)()\n"
         script = sizes + script.replace('    clock:set {text = string.format("%02d:%02d", t.hour, t.min)}\n', "")
     (app / script_name).write_text(script)
     stack = json.loads((ASSETS / "src/stack.json").read_text())
