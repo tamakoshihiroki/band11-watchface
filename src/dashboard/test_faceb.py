@@ -1,4 +1,5 @@
 """梱包済みの案Bを展開し、原画と同じ入力で描画する。"""
+import sys
 import struct
 import subprocess
 import tempfile
@@ -7,7 +8,9 @@ from PIL import Image, ImageChops, ImageDraw
 
 root = Path(__file__).resolve().parents[2]
 out = root / "build/face-b"
-data = (out / "band11-face-b-footprints.face").read_bytes()
+package = Path(sys.argv[1]) if len(sys.argv)>1 else out / "band11-face-b-rain.face"
+out = package.resolve().parent
+data = package.read_bytes()
 sim = next((root/"build").glob("watchsim-*/build/cmake/sim_server"))
 with tempfile.TemporaryDirectory() as tmp:
     folder = Path(tmp)
@@ -33,7 +36,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 ("systemStatusBattery",78)]:
         commands.append(f"INJECT_INT {k} {v}")
     commands += ["TICK 80","FRAME"]
-    tests = [("healthPressureIndex",80,(20,407,192,436)),("healthMiscSevenDaysVitalityValue",120,(14,300,110,396)),
+    tests = [("healthPressureIndex",48,(20,407,192,436)),("healthPressureIndex",80,(20,407,192,436)),("healthMiscSevenDaysVitalityValue",120,(14,300,110,396)),
              ("weatherCurrentTemperature",-3,(0,46,212,103)),("systemStatusBattery",15,(82,481,127,505)),
              ("systemStatusBattery",100,(82,481,127,505)),("systemStatusBattery",0,(82,481,127,505)),
              ("weatherCurrentWeather",3,(0,46,212,103)),("healthStepCount",0,(120,380,201,394))]
@@ -57,6 +60,7 @@ with tempfile.TemporaryDirectory() as tmp:
     frames=[Image.frombytes("RGBA",(212,520),part[:440960]).convert("RGB") for part in run.stdout.split(b"FRAME 440960\n")[1:]]
     assert len(frames)==len(tests)+3+len(examples),run.stderr[-2000:]
     mask=Image.new("L",(212,520));ImageDraw.Draw(mask).rounded_rectangle((0,0,211,519),106,fill=255)
+    Image.composite(frames[1],Image.new("RGB",mask.size,"#141414"),mask).save(out/"stress-normal.png")
     for (name,_), frame in zip(examples, frames[-len(examples):]):
         Image.composite(frame,Image.new("RGB",mask.size,"#141414"),mask).save(out/(name+".png"))
     frames = frames[:-len(examples)]

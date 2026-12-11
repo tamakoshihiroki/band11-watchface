@@ -140,3 +140,31 @@ ID 836419290では、電池残量を下端から13 pxの位置に置いた白い
 ## 6. 確認用の素材
 - assets/bg_layers/preview/contact_sheet.png：21 通りの背景＋ダミー文字の一覧
 - reference/weather_icons_sheet.png：公式文字盤の天気アイコン 18 種（参考。再配布はしない）
+
+案BのAOD検証版（836419294）は中央に24時間の HH:MM を表示する。通常面は40〜59のストレス状態を「ストレス ふつう」と表示する。ビルドは案Bの通常面を生成した後に `python3 src/tools/build_faceb_aod.py` を実行する（Java 17と予報比較版と同じMi8WfBinToolを使用）。
+
+### 案Bの表示言語
+
+日本語、英語、中国語（簡体字・繁体字）を独立IDの文字盤として生成する。曜日・天気・歩数・ストレス・ひとことを画像化し、実機フォントに依存しない。気温は摂氏、時刻は24時間制。予報同期の診断用文字盤は独立している。
+
+通常面は `python3 src/tools/build_sky.py --face-b --lang en`、AOD付きは続けて `python3 src/tools/build_faceb_aod.py --lang en`。言語指定は ja、en、zh-Hans、zh-Hant。中国語はGoogle FontsのNoto Sans SC・TCから表示に使う文字を抽出し、それぞれのOFLをフォントと同じフォルダに収録。
+
+### 実機確認済みの多言語AOD版（836419310）
+
+1つの文字盤に4言語を同梱し、通常面でBandの言語に追従する。AODは黒地に時・分の数字を表示する。実機確認と比較版の結果は [調査ログ](07_research_log.md) に記録した。
+
+歩数版の比較用入力 `build/steps/indexed/band11steps-indexed.face` を用意し、リポジトリのルートで以下を実行する。WatchSimのテストはシミュレータをビルド済みの環境で実行する。
+
+```sh
+git clone https://github.com/AIR-pixel/miband11-watchface-maker ../miband11-watchface-maker
+git -C ../miband11-watchface-maker checkout --detach 07d1f64903e061dc63cd58b6ccf6da3d3c5091be
+python3 src/tools/build_sky.py --face-b --lang auto
+python3 src/tools/build_faceb_compiler_aod.py ../miband11-watchface-maker
+face=build/face-b-auto/band11-face-b-auto-compiler-aod.face
+python3 ../miband11-watchface-maker/tools/verify_face.py "$face"
+python3 src/dashboard/test_faceb.py "$face"
+python3 src/dashboard/test_band_locale.py "$face"
+shasum -a 256 "$face"
+```
+
+実機確認版は2,356,980バイト。SHA-256 は `6e656d2a88418942a942640b41eb8d3c596dae539aef4d37261569cf09c3a137`。

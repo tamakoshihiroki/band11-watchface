@@ -13,7 +13,7 @@ BASE_SHA256 = "3b5621c0591f4126c08e1af76363c21bbbc2325f4f30ba1f3db9a1e3cf43e64a"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=("touch", "pages", "goals", "health", "vitality", "exercise", "sleep", "weather", "sleep-time", "forecast", "forecast-compare", "solar"), default="touch")
+    parser.add_argument("--variant", choices=("touch", "pages", "goals", "health", "vitality", "exercise", "sleep", "weather", "sleep-time", "forecast", "forecast-compare", "solar", "forecast-sync"), default="touch")
     variant = parser.parse_args().variant
     folder = ROOT / "build/steps"
     data = (folder / "indexed/band11steps-indexed.face").read_bytes()
@@ -26,7 +26,7 @@ def main():
     assert source.count(anchor) == 1
     revised = source.replace(anchor, b"root:clear_flag(lvgl.FLAG.CLICKABLE)\n" + anchor)
     target = TEST
-    source_ids = {"pages": "836419261", "goals": "836419262", "health": "836419263", "solar": "836419273"}
+    source_ids = {"pages": "836419261", "goals": "836419262", "health": "836419263", "solar": "836419273", "forecast-sync": "836419297"}
     if variant in source_ids:
         target = replace(BASE, face_id=source_ids[variant])
         revised = (ROOT / "src" / variant / "app/lua/main.lua").read_bytes()
