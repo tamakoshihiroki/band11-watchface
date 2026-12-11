@@ -1,7 +1,10 @@
 """FaceB の SVG・書体を実機用画像に変換し、Lua に配置用の幅を渡す。"""
 import re
 import struct
+import tempfile
 from pathlib import Path
+
+from faceb_languages import FONTS, LABELS
 
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -14,6 +17,10 @@ def weather_tiles():
     tiles = {}
     with Image.open(ROOT / "assets/faceb/weather-atlas.png") as atlas:
         for i, name in enumerate(names):
+            if name == "rain":
+                with Image.open(ROOT / "assets/faceb/rain.png") as rain:
+                    tiles[name] = ImageOps.fit(rain.convert("RGB"), (212,520), method=Image.Resampling.LANCZOS)
+                continue
             row, col = divmod(i, 4)
             # 境界の隣の画像が縮小時に混ざるのを防ぐ。
             box = (round(col*atlas.width/4)+2, row*atlas.height//2+2,
@@ -29,7 +36,9 @@ def weather_tiles():
     return tiles
 
 
-def generate(folder):
+def generate(folder, lang="ja"):
+    labels = LABELS[lang]
+    cjk = lang!="en"
     template = (ROOT / "design/canvas/FaceB.dc.html").read_text()
     names = []
     widths = {}
@@ -43,6 +52,8 @@ def generate(folder):
 
     def text(name, string, px, height, weight, japanese=False, color=(255,255,255)):
         file = "notojp/FaceB.ttf" if japanese else "outfit/Outfit.ttf"
+        if japanese and lang.startswith("zh"):
+            file = FONTS[lang]+"/FaceB.ttf"
         font = ImageFont.truetype(str(ROOT/"assets/type"/file),px*4)
         font.set_variation_by_axes([weight])
         asc,desc = font.getmetrics()
@@ -57,16 +68,17 @@ def generate(folder):
             text(prefix+str(ord(ch)),ch,px,h,weight,prefix=='d')
     for ch in '0123456789-':
         text('b'+str(ord(ch)),ch,22,26,600)
-    for i,day in enumerate('日月火水木金土',1):
-        text('wd'+str(i),day+'曜日',26,32,650,True)
-    for name,title in [('clear','晴れ'),('partly','曇り'),('overcast','くもり'),('rain','雨'),('snow','雪'),('thunder','雷雨'),('fog','霧'),('unknown','--')]:
-        text('w'+name,title,24,30,700,True)
-    text('steps','歩数',23,28,500,True)
+    for i,day in enumerate(labels["days"],1):
+        text('wd'+str(i),day,26,32,650,cjk)
+    for name,title in zip(("clear","partly","overcast","rain","snow","thunder","fog","unknown"),labels["weather"]):
+        text('w'+name,title,24 if cjk else 19,30,700,cjk)
+    text('steps',labels["steps"],23 if cjk else 20,28,500,cjk)
     text('bpm','bpm',18,23,400,True)
-    for i,(s,col) in enumerate(zip(['--','リラックス','ふつう','やや緊張','ストレス高'],['aaaaaa','c9adff','ffe07a','ffb46e','ff9a9a'])):
-        text('str'+str(i),s,22,29,700,True,tuple(bytes.fromhex(col)))
-    for name,s,col in [('rainhint','傘を持って','8fd3ff'),('cold','明日は冷える','b9d4ff'),('bed','寝る準備','c9adff'),('relax','深呼吸しよう','ffb46e'),('sleep','早めに寝よう','c9adff'),('uv','日焼け止めを','ffc46e')]:
-        text(name,s,22,29,700,True,tuple(bytes.fromhex(col)))
+    for i,(s,col) in enumerate(zip(labels["stress"],['aaaaaa','c9adff','ffe07a','ffb46e','ff9a9a'])):
+        text('str'+str(i),s,22,29,700,cjk,tuple(bytes.fromhex(col)))
+    for name,s,col in zip(("rainhint","cold","bed","relax","sleep","uv"),labels["hints"],
+                          ("8fd3ff","b9d4ff","c9adff","ffb46e","c9adff","ffc46e")):
+        text(name,s,22 if cjk else 19,29,700,cjk,tuple(bytes.fromhex(col)))
     icons=dict(re.findall(r'value="{{icon(\w+)}}"[^>]*>\s*(<svg.*?</svg>)',template,re.S))
     for svg in re.findall(r'<svg[^>]+>.*?</svg>',template,re.S):
         if 'fill="#ff8f8f"' in svg: icons['heart']=svg
@@ -97,3 +109,33 @@ def generate(folder):
     (folder/'scrim.bin').write_bytes(struct.pack('<I',10|(212<<10)|(520<<21))+b''.join(colors).ljust(1024,b'\0')+bytes(indices))
     names.append('scrim.bin')
     return names,'local widths={'+','.join(f'["{k}"]={v}' for k,v in widths.items())+'}\n'
+
+def generate_multilingual(folder):
+    files, sizes = generate(folder, "ja")
+    labels = [name for name in files if name.startswith(("wd","wclear","wpartly","wovercast","wrain","wsnow","wthunder","wfog","wunknown","str"))
+              or name[:-4] in ("steps","rainhint","cold","bed","relax","sleep","uv")]
+    tables = []
+    aliases = []
+    identical = {(folder/name).read_bytes(): name[:-4] for name in labels}
+    for lang in LABELS:
+        with tempfile.TemporaryDirectory() as tmp:
+            source = folder if lang == "ja" else Path(tmp)
+            if lang != "ja":
+                generate(source, lang)
+            widths = []
+            translated = []
+            for name in labels:
+                data = (source/name).read_bytes()
+                width = (struct.unpack_from("<I",data)[0] >> 10) & 2047
+                widths.append(f'["{name[:-4]}"]={width}')
+                if lang != "ja":
+                    target = identical.get(data)
+                    if target is None:
+                        target = f"l{len(identical)}"
+                        identical[data] = target
+                        (folder/(target+".bin")).write_bytes(data)
+                        files.append(target+".bin")
+                    translated.append(f'["{name[:-4]}"]="{target}"')
+            aliases.append('["'+lang+'"]={'+",".join(translated)+'}')
+            tables.append('["'+lang+'"]={'+','.join(widths)+'}')
+    return files, sizes+"local language_assets={"+",".join(aliases)+"}\nlocal language_widths={"+",".join(tables)+"}\n"

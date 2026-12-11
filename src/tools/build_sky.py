@@ -3,6 +3,7 @@ import argparse
 import json
 import struct
 from dataclasses import replace
+import faceb_languages as languages
 from build_phase0 import FACES, inspect
 from build_steps_touch import BASE_SHA256
 from build_steps_preview import indexed_preview
@@ -24,7 +25,10 @@ def main():
     variants.add_argument("--dashboard", action="store_true", help="天気・時計・健康情報を統合する")
     variants.add_argument("--weather", action="store_true", help="全7種類の天気を検証する")
     variants.add_argument("--cloud", action="store_true", help="天気コード1の雲を重ねる")
+    parser.add_argument("--lang", choices=languages.IDS, default="ja")
     args = parser.parse_args()
+    if args.lang != "ja" and not args.face_b:
+        parser.error("--lang は --face-b と一緒に指定してください")
     if args.face_b:
         args.dashboard = True
     if args.dashboard:
@@ -44,7 +48,7 @@ def main():
         if args.dashboard:
             out = ROOT / "build/dashboard"
         if args.face_b:
-            out = ROOT / "build/face-b"
+            out = languages.output_dir(args.lang)
         folder = "_lua/band11steps"
         script_name = "band11steps.lua"
     app = out / folder
@@ -76,7 +80,16 @@ def main():
     if args.face_b:
         from faceb_assets import generate as generate_faceb, weather_tiles
         tiles = weather_tiles()
-        ui_files, sizes = generate_faceb(app)
+        if args.lang == "auto":
+            from faceb_assets import generate_multilingual
+            ui_files, sizes = generate_multilingual(app)
+            script = script.replace("math.min(100,v.week or 0)", "(math.min(100,v.week or 0)//5*5)")
+            sizes += (ROOT/"src/dashboard/band_locale.lua.inc").read_text()
+            script = script.replace("if last~=name", "name=translated_asset(name)\n            if last~=name")
+            script = script.replace('picture()("steps",144,357)', 'local steps_label=picture()')
+            script = script.replace("current_hour,current_band=t.hour,band", 'refresh_language()\n    steps_label("steps",144,357)\n    current_hour,current_band=t.hour,band')
+        else:
+            ui_files, sizes = generate_faceb(app, args.lang)
         script = script.replace('bg_color = "#73372d", bg_opa = 51', 'bg_color = "#24354c", bg_opa = 34')
         script = sizes + script.replace('    clock:set {text = string.format("%02d:%02d", t.hour, t.min)}\n', "")
     (app / script_name).write_text(script)
@@ -142,7 +155,7 @@ def main():
         names.append(f"{dest}.bin")
     if args.dashboard:
         from dashboard_assets import generate
-        generated = generate(app, rings_only=args.face_b)
+        generated = generate(app, rings_only=args.face_b, ring_step=5 if args.lang=="auto" else 1)
         names.extend(generated)
         if args.face_b:
             names.extend(ui_files)
@@ -158,7 +171,7 @@ def main():
     if args.dashboard:
         face_id = "836419281"
     if args.face_b:
-        face_id = "836419292"
+        face_id = languages.IDS[args.lang][0]
     data = bytearray(base[:0x110])
     data[40:58] = face_id.encode().ljust(18, b"\0")
     data[104:164] = (b"Band11 Face B" if args.face_b else b"Band11 Sky").ljust(60, b"\0")
@@ -180,7 +193,7 @@ def main():
     for field in (0x20, 0xac):
         struct.pack_into("<I", data, field, len(data))
     if args.face_b:
-        with Image.open(ROOT / "src/dashboard/faceb-preview.png") as thumbnail:
+        with Image.open(languages.preview_path(args.lang)) as thumbnail:
             data.extend(indexed_preview(thumbnail.convert("L")))
     elif args.solar_layout:
         preview_start, = struct.unpack_from("<I", base, 0x20)
@@ -206,7 +219,7 @@ def main():
     if args.dashboard:
         filename = "band11-dashboard-vitality.face"
     if args.face_b:
-        filename = "band11-face-b-footprints.face"
+        filename = languages.filename(args.lang)
     (out / filename).write_bytes(data)
 
 

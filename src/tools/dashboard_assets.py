@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
-def generate(folder, rings_only=False):
+def generate(folder, rings_only=False, ring_step=1):
     path = os.environ.get("BAND11_JP_FONT") or next(Path("/System/Library/Fonts").glob("*角* W5.ttc"))
     names = []
 
@@ -41,7 +41,7 @@ def generate(folder, rings_only=False):
             save("hint_" + key, (140, 24), title, 16)
     # 半径42・線幅9。背景を透かす薄緑の円に、12時から時計回りの弧を描く。
     palette = b"".join(bytes((169,240,158,a)) for a in (0,46,150,255))
-    for score in range(101):
+    for score in range(0, 101, ring_step):
         mask = Image.new("L", (384,384))
         pen = ImageDraw.Draw(mask)
         box = (6,6,378,378)

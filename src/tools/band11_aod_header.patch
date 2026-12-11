@@ -1,0 +1,93 @@
+--- Mi8WfBinTool.java
++++ Mi8WfBinTool.java
+@@ -934,7 +934,7 @@
+             int faceCount = hasAod ? 2 : 1;
+             boolean namedFaces = bool(wf.get("namedFaceRecords")) || "named".equals(str(wf.get("faceLayout")));
+             byte[] header = writeHeader(str(wf.getOrDefault("name", "Watchface")), str(wf.getOrDefault("id", "000000000")), hasAod, faceCount);
+-            int start = 0xA8 + faceCount * 0x58 + (namedFaces ? faceCount * 0x48 : 0);
++            int start = 0xA8 + faceCount * 0x68 + (namedFaces ? faceCount * 0x48 : 0);
+             int normalDefSize = elementDefSize(nf.elements, nf);
+             int normalPropSize = propSize(nf.elements, nf);
+             int aodDefSize = hasAod ? elementDefSize(af.elements, af) : 0;
+@@ -1044,7 +1044,7 @@
+                 previewBytes.add(ImageCodec.single(readImg(imgDir, previewName), true));
+             }
+ 
+-            int start = 0xA8 + faceCount * (0x58 + 0x48);
++            int start = 0xA8 + faceCount * (0x68 + 0x48);
+             int[] defStart = new int[faceCount], propStart = new int[faceCount], defSize = new int[faceCount], propSize = new int[faceCount];
+             int cursor = start;
+             for (int i = 0; i < faceCount; i++) {
+@@ -1086,7 +1086,7 @@
+             }
+             ArrayList<byte[]> faceHeaders = new ArrayList<>(), faceElements = new ArrayList<>();
+             for (int i = 0; i < faceCount; i++) {
+-                byte[] fh = buildFaceHeader(faces.get(i), defStart[i]);
++                byte[] fh = buildFaceHeader(faces.get(i), defStart[i], true);
+                 BU.w32(fh, 0x04, previewOffset[i]);
+                 faceHeaders.add(fh);
+                 faceElements.add(writeElements(faces.get(i), imageMaps.get(i), defStart[i], propStart[i]));
+@@ -1656,7 +1656,7 @@
+         // records; 1-face dials leave it 0. Without it the firmware ignores the
+         // AOD face entirely (v60-v62 "AOD 不显示" 根因之一).
+         static byte[] buildFaceHeader(FaceData f, int start, boolean aodDial) {
+-            byte[] h = new byte[0x58];
++            byte[] h = new byte[0x68];
+             if (aodDial) BU.w32(h, 0, 0x80000000);
+             int off = start;
+             writeSec(h, 0x08, filter0(f.elements).size(), off);
+@@ -1676,6 +1676,9 @@
+             writeSec(h, 0x48, filterEditableElements(f.elements).size() + f.extraProp8.size(), off);
+             off += (filterEditableElements(f.elements).size() + f.extraProp8.size()) * 16;
+             writeSec(h, 0x50, filterProp9Elements(f.elements).size() + f.extraProp9.size(), off);
++            off += (filterProp9Elements(f.elements).size() + f.extraProp9.size()) * 16;
++            writeSec(h, 0x58, 0, off);
++            writeSec(h, 0x60, 0, off);
+             return h;
+         }
+ 
+@@ -2133,7 +2136,7 @@
+         }
+ 
+         static String readFaceName(byte[] data, int header, int index) {
+-            String name = BU.utf8(data, header + 0x58, 0x40);
++            String name = BU.utf8(data, header + 0x68, 0x40);
+             if (!name.isEmpty()) return name;
+             return index == 0 ? "样式1" : String.format("样式%d", index + 1);
+         }
+@@ -2161,13 +2164,13 @@
+         }
+ 
+         static int faceHeaderOffset(int index, boolean named) {
+-            return 0xA8 + index * 0x58 + (named ? index * 0x48 : 0);
++            return 0xA8 + index * 0x68 + (named ? index * 0x48 : 0);
+         }
+ 
+         static ArrayList<String> readFaceNames(byte[] data, int faceCount) {
+             ArrayList<String> names = new ArrayList<>();
+             for (int i = 0; i < faceCount; i++) {
+-                names.add(BU.utf8(data, faceHeaderOffset(i, true) + 0x58, 0x40));
++                names.add(BU.utf8(data, faceHeaderOffset(i, true) + 0x68, 0x40));
+             }
+             int styleCount = Math.max(faceCount, BU.i16(data, 0x1E));
+             if (styleCount > faceCount) {
+@@ -2181,15 +2184,15 @@
+         }
+ 
+         static boolean hasNamedFaceRecords(byte[] data, int faceCount) {
+-            int legacyEnd = 0xA8 + faceCount * 0x58;
+-            int namedEnd = 0xA8 + faceCount * (0x58 + 0x48);
++            int legacyEnd = 0xA8 + faceCount * 0x68;
++            int namedEnd = 0xA8 + faceCount * (0x68 + 0x48);
+             int firstElementOff = BU.i32(data, 0xA8 + 0x0C);
+-            if (faceCount > 1 && looksLikeFaceHeader(data, 0xA8 + 0x58 + 0x48)) return true;
++            if (faceCount > 1 && looksLikeFaceHeader(data, 0xA8 + 0x68 + 0x48)) return true;
+             return firstElementOff >= namedEnd && namedEnd <= data.length && firstElementOff > legacyEnd;
+         }
+ 
+         static boolean looksLikeFaceHeader(byte[] data, int h) {
+-            if (h + 0x58 > data.length) return false;
++            if (h + 0x68 > data.length) return false;
+             if (BU.u8(data, h + 3) != 0x80 && BU.u8(data, h + 3) != 0) return false;
+             int last = 0;
+             for (int off = 8; off <= 0x50; off += 8) {

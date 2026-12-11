@@ -127,3 +127,7 @@ Band 9 のコミュニティ調査には `healthSleepDuration` の ID（0x2808�
 - 0x99de38 付近：parse_protobuf、renew_forecast_daily、get_city_data_by_key、fill_event_forecast_data、update_watchface_weather_data。
 - 0xad854f 付近：/data/app/weather/database.db、citykey、wdata2。DB の形式、レコード構造、日付の選択方法は未確定。
 - 調査済み dataman キー一覧には翌日の最高・最低（摂氏・華氏）がある。明後日専用キーと日付を指定する Lua API は今回確認できなかった。ネイティブの処理名は Lua API の証拠にはならない。今回確認したものは静的な文字列で、関数の呼び出し順やウォッチフェイスへの転送項目の定義ではない。
+
+追加調査：open-vela の[天気サンプルの実装](https://github.com/open-vela/packages_fe_examples/blob/52e835b9e4826d45d55db7e4304d62e9e5707e80/weather/src/pages/index/index.ux#L154-L181)の週間予報は固定データ。コメント内の外部API例も現在天気用。同期済みの本体予報をLuaから読む実装例はここにはない。
+
+同期時の通知を調べる独立版 836419297（forecast-sync）は現在値、今日と明日の最低・最高を一画面に並べる。# はその起動中の購読コールバック回数。初回配信も数える。スマホ再接続前後で表示を比較し、観測時点の本体予報と照合する。-- #0、INVALID、0 C を区別する。実機結果は未取得。
