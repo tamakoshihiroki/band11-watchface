@@ -28,6 +28,15 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
   <img src="docs/band11-gallery/storm.png" width="30%" alt="雷雨の夜。19時56分。深呼吸しよう">
 </p>
 
+**通常画面（左）と常時表示（AOD・右）**
+
+<p align="center">
+  <img src="docs/band11-gallery/rain.png" width="30%" alt="通常画面。雨の朝、8時25分、11℃。歩数や心拍数も表示">
+  <img src="docs/band11-gallery/aod.png" width="30%" alt="常時表示。黒い背景に雨のアイコンと11℃、12月10日木曜日、8時25分を表示">
+</p>
+
+常時表示では、黒い背景に時刻・日付・曜日・天気・気温を表示します。
+
 ## 設計意図
 
 ### 腕を上げた瞬間に時刻が読める
