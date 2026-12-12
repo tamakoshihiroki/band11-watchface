@@ -22,4 +22,4 @@ decoded = facebin.unpack_face(data)
 assert decoded["has_aod"] and decoded["recs"] == records
 assert decoded["files"] == entries and decoded["face_id"] == "836419324"
 assert lua_files(data) == files and len(data) <= 3500000
-(out / "band11-face-b-matched-layout-aod.face").write_bytes(data)
+(out / "band11-health-sky.face").write_bytes(data)
