@@ -7,33 +7,33 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **晴れた日の朝・夕方・夜**
 
 <p align="center">
-  <img src="docs/band11-gallery/day.png" width="30%" alt="4月の朝。桜と「散歩日和です」">
-  <img src="docs/band11-gallery/dusk.png" width="30%" alt="12月の夕方。雪をかぶった松と西に傾く太陽">
-  <img src="docs/band11-gallery/night.png" width="30%" alt="10月の夜。満月とすすき、「早めに寝よう」">
+  <img src="docs/band11-gallery/836419398/spring.png" width="30%" alt="4月の朝。桜と「散歩日和です」">
+  <img src="docs/band11-gallery/836419398/dusk.png" width="30%" alt="12月の夕方。雪をかぶった松と西に傾く太陽">
+  <img src="docs/band11-gallery/836419398/full.png" width="30%" alt="10月の夜。満月とすすき、「早めに寝よう」">
 </p>
 
 **曇り・本曇り・霧**
 
 <p align="center">
-  <img src="docs/band11-gallery/sunset.png" width="30%" alt="雲の間から空が見える夕方。あと380歩">
-  <img src="docs/band11-gallery/overcast.png" width="30%" alt="厚い雲が広がる本曇りの昼">
-  <img src="docs/band11-gallery/fog.png" width="30%" alt="霧の朝、6℃">
+  <img src="docs/band11-gallery/836419398/maple.png" width="30%" alt="曇りの夕方に紅葉。あと380歩">
+  <img src="docs/band11-gallery/836419398/wisteria.png" width="30%" alt="本曇りの昼に藤の花">
+  <img src="docs/band11-gallery/836419398/fog.png" width="30%" alt="霧の朝、6℃">
 </p>
 
 **雨・雪・雷雨**
 
 <p align="center">
-  <img src="docs/band11-gallery/rain.png" width="30%" alt="雨の朝。「傘を持って」">
-  <img src="docs/band11-gallery/snow.png" width="30%" alt="雪の朝。「今朝は冷える」">
-  <img src="docs/band11-gallery/storm.png" width="30%" alt="雷雨の昼。「深呼吸しよう」">
+  <img src="docs/band11-gallery/836419398/hydrangea.png" width="30%" alt="雨の朝に紫陽花。「傘を持って」">
+  <img src="docs/band11-gallery/836419398/snow.png" width="30%" alt="雪をかぶった松。「今朝は冷える」">
+  <img src="docs/band11-gallery/836419398/storm.png" width="30%" alt="雷雨の昼。「深呼吸しよう」">
 </p>
 
 **晴れた夜の月の満ち欠け**
 
 <p align="center">
-  <img src="docs/band11-gallery/crescent.png" width="30%" alt="4月の細い月と桜">
-  <img src="docs/band11-gallery/quarter.png" width="30%" alt="7月の半月と青もみじ。13,665歩">
-  <img src="docs/band11-gallery/waning.png" width="30%" alt="12月の明け方。欠けていく月と雪をかぶった松">
+  <img src="docs/band11-gallery/836419398/crescent.png" width="30%" alt="4月の細い月と桜">
+  <img src="docs/band11-gallery/836419398/quarter.png" width="30%" alt="7月の半月と青もみじ。13,665歩">
+  <img src="docs/band11-gallery/836419398/waning.png" width="30%" alt="12月の明け方。欠けていく月と雪をかぶった松">
 </p>
 
 <details>
@@ -42,33 +42,33 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **1月の雪山・2月の梅・3月の菜の花**
 
 <p align="center">
-  <img src="docs/band11-gallery/m01.png" width="30%" alt="1月の雪山">
-  <img src="docs/band11-gallery/m02.png" width="30%" alt="2月の梅">
-  <img src="docs/band11-gallery/m03.png" width="30%" alt="3月の菜の花">
+  <img src="docs/band11-gallery/836419398/m01.png" width="30%" alt="1月の雪山">
+  <img src="docs/band11-gallery/836419398/m02.png" width="30%" alt="2月の梅">
+  <img src="docs/band11-gallery/836419398/m03.png" width="30%" alt="3月の菜の花">
 </p>
 
 **4月の桜・5月の藤・6月の紫陽花**
 
 <p align="center">
-  <img src="docs/band11-gallery/m04.png" width="30%" alt="4月の桜">
-  <img src="docs/band11-gallery/m05.png" width="30%" alt="5月の藤">
-  <img src="docs/band11-gallery/m06.png" width="30%" alt="6月の紫陽花">
+  <img src="docs/band11-gallery/836419398/m04.png" width="30%" alt="4月の桜">
+  <img src="docs/band11-gallery/836419398/m05.png" width="30%" alt="5月の藤">
+  <img src="docs/band11-gallery/836419398/m06.png" width="30%" alt="6月の紫陽花">
 </p>
 
 **7月の青もみじ・8月のひまわり・9月のコスモス**
 
 <p align="center">
-  <img src="docs/band11-gallery/m07.png" width="30%" alt="7月の青もみじ">
-  <img src="docs/band11-gallery/m08.png" width="30%" alt="8月のひまわり">
-  <img src="docs/band11-gallery/m09.png" width="30%" alt="9月のコスモス">
+  <img src="docs/band11-gallery/836419398/m07.png" width="30%" alt="7月の青もみじ">
+  <img src="docs/band11-gallery/836419398/m08.png" width="30%" alt="8月のひまわり">
+  <img src="docs/band11-gallery/836419398/m09.png" width="30%" alt="9月のコスモス">
 </p>
 
 **10月のすすき・11月の紅葉・12月の雪をかぶった松**
 
 <p align="center">
-  <img src="docs/band11-gallery/m10.png" width="30%" alt="10月のすすき">
-  <img src="docs/band11-gallery/m11.png" width="30%" alt="11月の紅葉">
-  <img src="docs/band11-gallery/m12.png" width="30%" alt="12月の雪をかぶった松">
+  <img src="docs/band11-gallery/836419398/m10.png" width="30%" alt="10月のすすき">
+  <img src="docs/band11-gallery/836419398/m11.png" width="30%" alt="11月の紅葉">
+  <img src="docs/band11-gallery/836419398/m12.png" width="30%" alt="12月の雪をかぶった松">
 </p>
 
 </details>
@@ -76,7 +76,7 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **通常画面（左）と常時表示（AOD・右）**
 
 <p align="center">
-  <img src="docs/band11-gallery/rain.png" width="30%" alt="通常画面。雨の朝、8時25分、11℃。歩数や心拍数も表示">
+  <img src="docs/band11-gallery/836419398/rain.png" width="30%" alt="通常画面。雨の朝、8時25分、11℃。歩数や心拍数も表示">
   <img src="docs/band11-gallery/aod.png" width="30%" alt="常時表示。黒い背景に雨のアイコンと11℃、12月10日木曜日、8時25分を表示">
 </p>
 
@@ -112,7 +112,7 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 
 昼の青空から夕暮れ、そして星空へ。時刻や天気に合わせて、文字盤の空模様が変わります。晴れた日には太陽が空を移動し、晴れた夜にはその日の月の満ち欠けを星空に描きます。
 
-春には桜、夏にはひまわり、秋には紅葉、冬には雪山。晴れた日に時刻の下に現れる月替わりの風景を通して、時計を見るたびに季節の移ろいを楽しめます。
+春には桜、夏にはひまわり、秋には紅葉、冬には雪山。時刻の下には、月替わりの景色が広がります。曇り空に映える紅葉や、雨に濡れたような紫陽花など、天気によって変わる表情も楽しめます。雷雨や霧のときは季節の景色を隠し、空模様を見やすくしています。
 
 外出前に手元を見れば、空模様と気温もひと目でわかります。
 
@@ -120,15 +120,15 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 
 ## インストールの仕方
 
-Xiaomi Smart Band 11で今回の配布版の転送完了を確認しています。通常画面はバンドの言語に合わせて日本語・英語・中国語（簡体字・繁体字）に切り替わります。
+Xiaomi Smart Band 11で動作を確認しています。通常画面はバンドの言語に合わせて日本語・英語・中国語（簡体字・繁体字）に切り替わります。
 
-1. [band11-health-sky.face（約3.73 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419396/band11-health-sky.face) をダウンロードします。インストールには [AstroBox](https://astrobox.online/en/downloads) を使います。
+1. [band11-health-sky.face（約4.07 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419398/band11-health-sky.face) をダウンロードします。インストールには [AstroBox](https://astrobox.online/en/downloads) を使います。
 2. Mi Fitness でバンドを同期し、健康データを保存します。
 3. バンドの「設定」→「システム操作」→「新しいスマホに接続」を選び、ペアリング待ちにします。
 4. AstroBox でバンドに接続し、端末ページの「文字盤」→「＋」から、ダウンロードした `band11-health-sky.face` を選びます。
 5. インストールが終わったら、Mi Fitness に戻ってバンドを再接続します。
 
-同じ文字盤（ID `836419396`）を入れ直す場合は、先に別の文字盤に切り替えてから、古い版を削除してください。
+同じ文字盤（ID `836419398`）を入れ直す場合は、先に別の文字盤に切り替えてから、古い版を削除してください。
 
 転送中にタイムアウトした場合は、接続を確認して AstroBox の「Retry task」で再試行してください。
 

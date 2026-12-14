@@ -7,7 +7,8 @@ from faceb_native_aod import records
 sys.path.insert(0,str(Path(sys.argv[1]).resolve()/"watchface-tool"))
 from watchface_tool import build,facebin
 
-face_id='836419396'
+from weather_seasons import adapt
+face_id='836419398'
 out=ROOT/'build/seasons'
 subprocess.run([sys.executable,ROOT/'src/tools/build_sky.py','--seasons'],check=True)
 sim=next((ROOT/'build').glob('watchsim-*/build/cmake/sim_server'))
@@ -29,7 +30,10 @@ cases=[
  ('fog',12,10,7,15,18,6,312,36,2,6,39,16,28),
  ('rain',12,10,8,25,3,11,1280,46,8,6,39,16,28),
  ('snow',12,10,7,42,6,1,312,74,2,6,39,16,28),
- ('dusk',12,10,16,22,0,14,7215,76,30,6,39,16,28)]
+ ('dusk',12,10,16,22,0,14,7215,76,30,6,39,16,28),
+ ('wisteria',5,10,13,32,2,21,4830,55,21,4,43,18,37),
+ ('hydrangea',6,12,8,25,3,19,1280,46,8,4,25,19,0),
+ ('maple',11,13,16,8,1,14,6620,68,22,6,15,16,36)]
 def render(files,case,locale='ja_JP'):
     name,month,day,h,m,w,temp,steps,score,active,rh,rm,sh,sm=case
     with tempfile.TemporaryDirectory() as tmp:
@@ -52,13 +56,14 @@ def render(files,case,locale='ja_JP'):
         return frame
 
 render(files,cases[0]).save(out/'preview.png')
+aod=records(facebin,files)
+adapt(files)
 entries=sorted(files.items())
 idx,=[i for i,(key,_) in enumerate(entries) if key.endswith('.lua')]
-aod=records(facebin,files)
-data=facebin.pack_face(entries,build.preview_bgra(out/'preview.png'),'Health Sky Seasons',face_id,aod,has_aod=True,sentinel_idx=idx)
+data=facebin.pack_face(entries,build.preview_bgra(out/'preview.png'),'Sky Seasons 398',face_id,aod,has_aod=True,sentinel_idx=idx)
 decoded=facebin.unpack_face(data)
 assert decoded['has_aod'] and decoded['recs']==aod and decoded['files']==entries and decoded['face_id']==face_id
-assert len(data)<=3733707 and lua_files(data)==files
+assert len(data)<=4072895 and lua_files(data)==files
 print(len(data),len(files))
 files=lua_files(data)
 for case in cases:
