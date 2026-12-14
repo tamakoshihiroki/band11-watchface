@@ -22,14 +22,17 @@ local function chars(prefix,str)
     for i=1,#str do result[i]=prefix..string.byte(str,i) end
     return result
 end
+local function parts_width(parts)
+    local width=0
+    for _,key in ipairs(parts) do width=width+widths[key] end
+    return width
+end
 -- パーツの幅と原画の字間から横位置を算出。各画像は一度だけ生成する。
 local function row(maximum)
     local slots={}
     for i=1,maximum do slots[i]=picture() end
     return function(parts,center,y,spacing)
-        local width=0
-        for _,key in ipairs(parts) do width=width+widths[key] end
-        width=width+spacing*(#parts-1)
+        local width=parts_width(parts)+spacing*(#parts-1)
         local x=math.floor(center-width/2+0.5)
         for i,slot in ipairs(slots) do
             local key=parts[i]
@@ -81,15 +84,16 @@ local weather_hint,health_hint=capsule(105,135,1),capsule(439,150,5)
 local v={}
 local current_hour,current_band
 local function metrics()
-    local icon=({partly="Cloud",overcast="Cloud",rain="Rain",snow="Snow",thunder="Thunder",fog="Haze"})[previous]
+    local icon=({overcast="Cloud",rain="Rain",snow="Snow",thunder="Thunder",fog="Haze"})[previous]
     local name=previous or (weather_raw==0 and "clear" or "unknown")
+    if name=="partly" then icon=current_band=="night" and "CloudMoon" or "CloudSun" end
     if name=="clear" then icon=current_band=="night" and "Moon" or "Sun" end
     if widths["w"..name]<=73 then
         local digits=chars("tempdigit",tostring(v.temp or "--"))
         weather_icon(icon and "small"..icon,13,57)
         temperature(digits,111-27*#digits/2,48,0)
         celsius("celsius",114,52)
-        weather_name("w"..name,math.min(146,212-widths["w"..name]),58)
+        weather_name("w"..name,math.min(146,200-widths["w"..name]),58)
     else
         local digits=chars("t",tostring(v.temp or "--"))
         -- 数字列は ASCII。負号と度記号は生成済み画像のキーを直接使う。
@@ -121,11 +125,11 @@ local function metrics()
     local s=v.stress
     local steps=tostring(v.steps or "--")
     if #steps>3 then steps=steps:sub(1,-4)..","..steps:sub(-3) end
-    local prefix=#steps>5 and "smallstep" or "step"
-    local parts=chars(prefix,steps)
-    local sw=0
-    for _,key in ipairs(parts) do sw=sw+widths[key] end
-    steps_text(parts,134+sw/2,330,0)
+    local parts=chars("step",steps)
+    if parts_width(parts)>72 then
+        parts=chars(#steps==7 and "smallstep" or "narrowstep",steps)
+    end
+    steps_text(parts,134+parts_width(parts)/2,330,0)
     local heart=chars("b",tostring(v.hr or "--"))
     local hw=0
     for _,key in ipairs(heart) do hw=hw+widths[key] end
@@ -162,6 +166,12 @@ for _,f in ipairs(fields) do
     end)
 end
 local function calendar(t,band)
+    -- 夜空と雷雨は素材自体が暗いので、夜間の追加の暗幕だけを外す。
+    if band=="night" and (not previous or previous=="thunder") then
+        tint:add_flag(lvgl.FLAG.HIDDEN)
+    else
+        tint:clear_flag(lvgl.FLAG.HIDDEN)
+    end
     current_hour,current_band=t.hour,band
     local function clock_pair(draw,value,x)
         local parts=chars("c",string.format("%02d",value))

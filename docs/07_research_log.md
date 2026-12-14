@@ -192,3 +192,21 @@ Sky と Sky 軽量版は AstroBox の MASS パケットの ACK 待ちでタイ�
 836419316の実機写真では両面に19:04・12/11金曜日・11°曇りが表示された。AODで数字ごとに縮小率が異なり、度記号が末尾の1と重なっていた。836419318では両面共通の時刻セルを生成し、梱包後の全数字とコロンの透明度マスク一致を検証。気温の数字幅と度記号の位置を変更。修正版の実機表示は未確認。
 
 2026-12-11 実機確認（836419324）。オーナーが最新版のAOD表示を確認し、問題なしと報告。通常画面とAODの配置調整を含むこの版を、案Bの日本語利用時の完成版とする。通常画面は4言語対応、AODの曜日・天気名は日本語固定。
+
+## 2026年12月14日　月替わりの景色と歩行の提案（836419396）
+
+Band 11 標準版へ AstroBox で転送。初回は受信確認待ちでタイムアウトし、同じファイルの再試行で最後まで進んだとの報告。今回の通常表示・AOD・長時間動作の実機確認は未報告。
+
+配布名は `band11-health-sky.face`。試作名 `band11-health-sky-edge-light.face` と同一の3,733,707バイト。SHA-256 は `e594e36d9ecb678e166e4fbc42d1197be5389b9ef4d95dcdfa445dc5647c4afe`。
+
+### 季節版の再生成
+
+Python 3.14、Pillow、PyMuPDF、ImageMagick 7、[miband11-watchface-maker](https://github.com/AIR-pixel/miband11-watchface-maker/tree/07d1f64) のソースと、ビルド済みの WatchSim（`build/watchsim-*/build/cmake/sim_server`）を用意する。リポジトリのルートで実行する。
+
+```sh
+python3 src/tools/build_seasons.py /path/to/miband11-watchface-maker
+lua src/logic/test_seasons.lua
+python3 src/dashboard/test_faceb.py build/seasons/band11-health-sky.face
+```
+
+出力先は `build/seasons/`。生成したファイルを再展開してAODと通常面の内容を照合し、WatchSimで各月の昼夜と天候別のサンプルを描画する。生成環境が異なる場合はサイズやハッシュの変化を確認する。内容を変える際は新しい独自IDを割り当てる。

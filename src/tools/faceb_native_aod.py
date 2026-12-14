@@ -71,7 +71,7 @@ def records(facebin, files):
     selector("2012", 106, 150, weekdays)
 
     # 3031 の区間開始値で絵を選ぶ。温度用に中央を透明にする。
-    conditions = [(0,"clear","Sun"), (1,"partly","Cloud"), (2,"overcast","Cloud"),
+    conditions = [(0,"clear","Sun"), (1,"partly","CloudSun"), (2,"overcast","Cloud"),
                   (3,"rain","Rain"), (4,"thunder","Thunder"), (6,"snow","Snow"),
                   (7,"rain","Rain"), (13,"snow","Snow"), (18,"fog","Haze"),
                   (19,"rain","Rain"), (20,"fog","Haze"), (21,"rain","Rain"),
@@ -83,7 +83,7 @@ def records(facebin, files):
             panel.paste(tile("small"+icon, (34, 34), 190), (13, 3))
         label = "w"+name
         label_width = (struct.unpack_from("<I", assets[label])[0] >> 10) & 2047
-        panel.paste(tile(label, (label_width, 30), 190), (min(146,212-label_width), 4))
+        panel.paste(tile(label, (label_width, 30), 190), (min(146,200-label_width), 4))
         names.append(resource("panel"+name, panel))
     selector("3031", 0, 54, names, [code for code, _, _ in conditions])
     digits("2031", 48, 48, (27, 55), "tempdigit", 3, signed=True)
