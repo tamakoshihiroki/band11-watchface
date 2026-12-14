@@ -26,7 +26,10 @@ def main():
     variants.add_argument("--weather", action="store_true", help="全7種類の天気を検証する")
     variants.add_argument("--cloud", action="store_true", help="天気コード1の雲を重ねる")
     parser.add_argument("--lang", choices=languages.IDS, default="ja")
+    parser.add_argument("--seasons", action="store_true", help="四季の試作版を独立したフォルダに生成")
     args = parser.parse_args()
+    if args.seasons:
+        args.face_b, args.lang = True, "auto"
     if args.lang != "ja" and not args.face_b:
         parser.error("--lang は --face-b と一緒に指定してください")
     if args.face_b:
@@ -51,6 +54,8 @@ def main():
             out = languages.output_dir(args.lang)
         folder = "_lua/band11steps"
         script_name = "band11steps.lua"
+    if args.seasons:
+        out = ROOT / "build/seasons"
     app = out / folder
     app.mkdir(parents=True, exist_ok=True)
     logic = (ROOT / "src/logic/time_band.lua").read_text()
@@ -92,6 +97,26 @@ def main():
         script = script.replace('bg_color = "#73372d", bg_opa = 51', 'bg_color = "#24354c", bg_opa = 34')
         sizes += "local select_weather_hint = (function()\n" + (ROOT/"src/logic/weather_hint.lua").read_text() + "end)()\n"
         script = sizes + script.replace('    clock:set {text = string.format("%02d:%02d", t.hour, t.min)}\n', "")
+    if args.seasons:
+        from season_assets import generate as generate_seasons
+        code = generate_seasons(app)
+        code += "local scene,walk = (function()\n" + (ROOT/"src/logic/seasons.lua").read_text() + "\nend)()\n"
+        script = script.replace("local active_language", code + "local active_language")
+        script = script.replace('picture()("scrim",0,0)', """picture()("scrim",0,0)
+local body = picture()
+local leaves = picture()
+local daylight""")
+        script = script.replace('    calendar(t,band)', """    local season,object,x,y,left=scene(t,minutes(rise),minutes(setting),band,weather_raw)
+    daylight=left
+    body(object,x,y)
+    leaves(weather_raw==0 and ("leaf"..season) or nil,0,264)
+    calendar(t,band)""")
+        script = script.replace('    else health_hint() end', """    else
+        local suggestion=walk(v,weather_raw,daylight,current_hour)
+        health_hint(suggestion,"#a2ffda")
+    end""")
+        script = script.replace('local fields={', """local fields={
+    {"healthExerciseDuration","active",0,1440},{"healthExerciseTarget","goal",1,1440},""")
     (app / script_name).write_text(script)
     stack = json.loads((ASSETS / "src/stack.json").read_text())
     names = []
@@ -106,12 +131,16 @@ def main():
         name = ("evening" if period == "dusk" else period) + ".bin"
         if args.face_b:
             image = tiles[period] if period in tiles else image.resize((212,520), Image.Resampling.LANCZOS)
+            if args.seasons and period=="night":
+                from season_assets import stars
+                image = stars()
+            if args.seasons and period=="day":
+                image = Image.open(ASSETS/"canvas"/f"sky_{period}.png").resize((212,520), Image.Resampling.LANCZOS)
             rgb = image.convert("RGB")
             palette_image = rgb.quantize(colors=176 if period == "night" else 256)
             if period == "night":
-                star = "sun" if period == "day" else "moon"
-                bounds = Image.open(ASSETS / "device" / (star + ".png")).convert("RGBA").getbbox()
-                star_colors = rgb.crop(bounds).quantize(colors=80).getpalette()
+                # 気温の上にある月の階調を確保する。
+                star_colors = rgb.crop((66, 0, 146, 56)).quantize(colors=80).getpalette()
                 palette_image.putpalette(palette_image.getpalette()[:528] + star_colors[:240])
             indexed = rgb.quantize(palette=palette_image, dither=Image.Dither.FLOYDSTEINBERG)
             colors = bytes(indexed.getpalette()).ljust(768, b"\0")
@@ -142,13 +171,15 @@ def main():
         if args.face_b:
             cloud = tiles[asset].quantize(colors=256).convert("RGBA")
         bounds = cloud.getbbox()
-        assert bounds and bounds[:2] == (0, 0)
-        cloud = cloud.crop(bounds)
+        assert bounds
+        # 上端・左端の透明余白は描画位置に含める。
+        cloud = cloud.crop((0, 0, bounds[2], bounds[3]))
         pixels = list(cloud.getdata())
         colors = list(dict.fromkeys(pixels))
         assert len(colors) <= 256
         indices = {color: i for i, color in enumerate(colors)}
-        palette = b"".join(bytes((b, g, r, a)) for r, g, b, a in colors)
+        opacity = 0.56 if args.face_b and dest=="partly" else 1
+        palette = b"".join(bytes((b, g, r, round(a*opacity))) for r, g, b, a in colors)
         header = 10 | (cloud.width << 10) | (cloud.height << 21)
         (app / f"{dest}.bin").write_bytes(struct.pack("<I", header) + palette.ljust(1024, b"\0")
                                         + bytes(indices[color] for color in pixels))
@@ -159,6 +190,8 @@ def main():
         names.extend(generated)
         if args.face_b:
             names.extend(ui_files)
+    if args.seasons:
+        return  # 容量・AOD の検証は試作専用のビルダーで行う
     entry = f"{folder}/{script_name}"
     resources = [folder + "/" + name for name in names]
     base = (ROOT / "build/steps/indexed/band11steps-indexed.face").read_bytes()

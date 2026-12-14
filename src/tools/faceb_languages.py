@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 JA = dict(days="日曜日 月曜日 火曜日 水曜日 木曜日 金曜日 土曜日".split(),
-          weather="晴れ 曇り くもり 雨 雪 雷雨 霧 --".split(), steps="歩数",
+          weather="晴れ 曇り 本曇り 雨 雪 雷雨 霧 --".split(), steps="歩数",
           stress=["--","リラックス","ストレス ふつう","やや緊張","ストレス高"],
           hints="傘を持って 今朝は冷える 今日は暑くなる 寝る準備 深呼吸しよう 早めに寝よう 日焼け止めを".split())
 EN = dict(days="Sun Mon Tue Wed Thu Fri Sat".split(),

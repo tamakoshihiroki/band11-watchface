@@ -15,11 +15,13 @@ ROOT = Path(__file__).resolve().parents[2]
 def weather_tiles():
     names = ("day", "dusk", "partly", "overcast", "rain", "thunder", "snow", "fog")
     tiles = {}
+    for name in ("night", "thunder", "rain", "partly"):
+        with Image.open(ROOT / "assets/faceb" / f"{name}.png") as source:
+            mode = "RGBA" if name == "partly" else "RGB"
+            tiles[name] = ImageOps.fit(source.convert(mode), (212, 520), method=Image.Resampling.LANCZOS)
     with Image.open(ROOT / "assets/faceb/weather-atlas.png") as atlas:
         for i, name in enumerate(names):
-            if name == "rain":
-                with Image.open(ROOT / "assets/faceb/rain.png") as rain:
-                    tiles[name] = ImageOps.fit(rain.convert("RGB"), (212,520), method=Image.Resampling.LANCZOS)
+            if name in tiles:
                 continue
             row, col = divmod(i, 4)
             # 境界の隣の画像が縮小時に混ざるのを防ぐ。
@@ -27,11 +29,6 @@ def weather_tiles():
                    round((col+1)*atlas.width/4)-2, (row+1)*atlas.height//2-2)
             tile = ImageOps.fit(atlas.crop(box).convert("RGB"), (212,520),
                                 method=Image.Resampling.LANCZOS)
-            if name == "partly":
-                # 青空の部分だけ透明にし、時間帯別の空を雲の切れ間に見せる。
-                alpha = [max(0, min(255, (105-(blue-red))*5))
-                         for red, green, blue in tile.getdata()]
-                tile.putalpha(Image.frombytes("L", tile.size, bytes(alpha)))
             tiles[name] = tile
     return tiles
 
@@ -50,7 +47,7 @@ def generate(folder, lang="ja"):
         (folder/(name+".bin")).write_bytes(struct.pack("<I",10|(w<<10)|(h<<21))+palette+mask.tobytes())
         names.append(name+".bin")
 
-    def text(name, string, px, height, weight, japanese=False, color=(255,255,255)):
+    def text(name, string, px, height, weight, japanese=False, color=(255,255,255), max_width=None):
         file = "notojp/FaceB.ttf" if japanese else "outfit/Outfit.ttf"
         if japanese and lang.startswith("zh"):
             file = FONTS[lang]+"/FaceB.ttf"
@@ -60,6 +57,8 @@ def generate(folder, lang="ja"):
         width=max(1,round(font.getlength(string)/4))
         mask=Image.new("L",(width*4,height*4))
         ImageDraw.Draw(mask).text((0,(height*4-asc-desc)//2+asc),string,font=font,fill=255,anchor="ls")
+        if max_width is not None:
+            width = min(width, max_width)
         mask=mask.resize((width,height),Image.Resampling.LANCZOS)
         if name == "c58":
             # 数字のインク領域は y=16..74、コロンは y=38..74。
@@ -85,13 +84,18 @@ def generate(folder, lang="ja"):
     text('celsius','°C',21,26,550)
     for ch in '0123456789,-':
         text('step'+str(ord(ch)),ch,25,32,600)
-        text('smallstep'+str(ord(ch)),ch,16,32,600)
+        # 歩数欄はカンマ込みで72px。5桁は高さを保ち、幅の広い数字だけ詰める。
+        text('narrowstep'+str(ord(ch)),ch,25,32,600,max_width=13)
+        text('smallstep'+str(ord(ch)),ch,20,32,600,max_width=11)
     for ch in '0123456789-':
         text('b'+str(ord(ch)),ch,22,26,600)
     for i,day in enumerate(labels["days"],1):
         text('wd'+str(i),day,26,32,650,cjk)
     for name,title in zip(("clear","partly","overcast","rain","snow","thunder","fog","unknown"),labels["weather"]):
-        text('w'+name,title,24 if cjk else 19,30,700,cjk)
+        size = 24 if cjk else 19
+        if lang == "ja" and name == "overcast":
+            size = 20  # 右上の丸みを避けて3文字を収める。
+        text('w'+name,title,size,30,700,cjk)
     text('steps',labels["steps"],23 if cjk else 20,28,500,cjk)
     text('bpm','bpm',18,23,400,True)
     for i,(s,col) in enumerate(zip(labels["stress"],['aaaaaa','c9adff','ffe07a','ffb46e','ff9a9a'])):
@@ -119,7 +123,7 @@ def generate(folder, lang="ja"):
         mask=Image.frombytes('RGBA',(pix.width,pix.height),pix.samples).getchannel('A')
         w=int(re.search('width="(\\d+)"',svg)[1])
         match=re.search(r'stroke="#([0-9a-fA-F]{6})"',svg)
-        if name in ("Cloud","Rain","Snow","Thunder","Haze","Sun","Moon"):
+        if name in ("Cloud","CloudSun","CloudMoon","Rain","Snow","Thunder","Haze","Sun","Moon"):
             save("small"+name,mask.resize((w,w),Image.Resampling.LANCZOS).resize((34,34),Image.Resampling.LANCZOS))
         save('i'+name,mask.resize((w,w),Image.Resampling.LANCZOS),tuple(bytes.fromhex(match[1])) if match else (255,255,255))
     # 原画の暗幕。全面を一枚のパレット画像として描画する。

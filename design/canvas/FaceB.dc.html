@@ -46,6 +46,12 @@ body{margin:0}
 <sc-if value="{{iconSun}}" hint-placeholder-val="{{ true }}">
 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
 </sc-if>
+<sc-if value="{{iconCloudSun}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 1 5 5M16 1.5V3M21 3l-1 1M21 8h1.5M6 21a4 4 0 0 1-1-7.9 5.5 5.5 0 0 1 10.6 1.1A3.5 3.5 0 1 1 17 21Z"></path></svg>
+</sc-if>
+<sc-if value="{{iconCloudMoon}}" hint-placeholder-val="{{ false }}">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 8a6 6 0 0 1 5-6 5 5 0 0 0 6 6 6 6 0 0 1-5 5M6 21a4 4 0 0 1-1-7.9 5.5 5.5 0 0 1 10.6 1.1A3.5 3.5 0 1 1 17 21Z"></path></svg>
+</sc-if>
 <sc-if value="{{iconCloud}}" hint-placeholder-val="{{ false }}">
 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"></path></svg>
 </sc-if>
@@ -135,8 +141,8 @@ class Component extends DCLogic {
 renderVals() {
 const W = {
 clear: { label: '晴れ', temp: 18, hum: 48, aqi: 42, uv: 7, rainProb: 10, tmrMin: 8 },
-partly: { label: '晴れ時々くもり', short: '時々くもり', temp: 16, hum: 55, aqi: 48, uv: 5, rainProb: 20, tmrMin: 7 },
-overcast: { label: 'くもり', temp: 14, hum: 66, aqi: 58, uv: 2, rainProb: 30, tmrMin: 6 },
+partly: { label: '曇り', temp: 16, hum: 55, aqi: 48, uv: 5, rainProb: 20, tmrMin: 7 },
+overcast: { label: '本曇り', temp: 14, hum: 66, aqi: 58, uv: 2, rainProb: 30, tmrMin: 6 },
 rain: { label: '雨', temp: 12, hum: 92, aqi: 21, uv: 1, rainProb: 80, tmrMin: 7 },
 thunder: { label: '雷雨', temp: 15, hum: 88, aqi: 30, uv: 0, rainProb: 90, tmrMin: 9 },
 snow: { label: '雪', temp: -1, hum: 85, aqi: 15, uv: 1, rainProb: 40, tmrMin: -3 },
@@ -196,7 +202,9 @@ healthTagColor: healthTagColor,
 clock: hour + ':09',
 iconSun: key === 'clear' && !isNightT,
 iconMoon: key === 'clear' && isNightT,
-iconCloud: key === 'partly' || key === 'overcast',
+iconCloudSun: key === 'partly' && !isNightT,
+iconCloudMoon: key === 'partly' && isNightT,
+iconCloud: key === 'overcast',
 iconRain: key === 'rain',
 iconSnow: key === 'snow',
 iconHaze: key === 'fog',
