@@ -18,6 +18,7 @@
 |---|---|---|---|
 | 歩数 | healthStepCount | 0821 | ✓。Band 11 標準版でも歩行後に更新。生値 919296 を 256 で割ると表示値 3591 歩と一致（2026-12-09） |
 | 歩数目標 / 達成率 | healthStepTarget / healthStepProgress | – / 1021 | Band 11 標準版で両方受信。目標 7000 歩は Mi Fitness 設定と一致。3608 歩のとき達成率 51（整数％表示と整合、2026-12-09）。 |
+| スタンド回数 / 目標 | healthStandCount / healthStandTarget | 回数 0824 | 406版で実機動作確認。256倍の整数値を使用し、回数0〜24、目標1〜24を受け付ける。 |
 | 心拍 | healthHeartRate | 0822 | ✓。Band 11 標準版でも受信し、換算後の表示値 70 を確認（2026-12-09）。 |
 | ストレス（0–100） | healthPressureIndex | 0826 | ✓。Band 11 標準版でも受信し、換算後の表示値 36 を確認（2026-12-09）。 |
 | 中・高強度の活動時間 / 達成率 / 目標 | healthExerciseDuration / healthExerciseProgress / healthExerciseTarget | 0829 / 1029 / – | Band 11 標準版で3キーを受信。Mi Fitness「活動時間」18分／目標30分と一致し、達成率は60%（2026-12-09）。 |
@@ -36,7 +37,7 @@
 | バッテリー / 充電中 | systemStatusBattery / systemStatusCharge | 0841 / 1041 | ✓ / |
 
 ### 2.2 その他のキー（抜粋）
-- 健康：healthCalorie / healthCalorieProgress / healthCalorieTarget / healthCalorieValue、healthStandCount / Progress / Target、
+- 健康：healthCalorie / healthCalorieProgress / healthCalorieTarget / healthCalorieValue、healthStandProgress、
   healthOxygenSpO2、healthHeartRateMax / Min / Zone、healthStepKiloMeter、healthMiscRecoveryTime、healthMiscRunPowerIndex、
   healthEnergyConsumed、血圧・血糖（healthBlood*）、vitalityValue、activityIndex
 - 天気：weatherCurrentTemperatureFeel（体感）、weatherCurrentPressure、weatherCurrentVisibility、weatherCurrentDressIndex（服装指数）、
@@ -117,7 +118,7 @@ Xiaomi の健康データ API には、日単位の睡眠統計 `com.xiaomi.slee
 
 Band 9 のコミュニティ調査には `healthSleepDuration` の ID（0x2808）と値域（0～24）、数値を256倍で表す一般例がある。Band 11 標準版での睡眠キー固有の仕様を裏付ける資料としては扱わない。[4PDA の Band 9 文字盤調査](https://4pda.to/forum/index.php?showtopic=1092172&st=1920)
 
-仕様が裏付けられるまでは検証版で RAW を記録し、案Bの「睡眠6時間未満」表示に RAW < 1536 を採用しない。B の未受信は0分として扱わない。
+406版では上記2例に基づく換算を朝の表示に使用する。就寝の提案は有効な睡眠時間の整数部分が6時間未満のときに判定し、未受信は0分として扱わない。
 
 ### Band 11 標準版の日別予報（FW 4.100.179、2026-12-10）
 
