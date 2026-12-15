@@ -27,18 +27,24 @@ def palette(src,gain,saturation,white):
             result[j]=max(0,min(255,round(val*(1-white)+white*255)))
     return result
 
-def adapt(files):
+def adapt(files, yuzu):
     offsets=[]
     for month in range(1,13):
         data=files.pop(f'{PREFIX}leaf{month}.bin')
-        assert struct.unpack_from('<I',data)[0]==10|(212<<10)|(58<<21)
-        indices=Image.frombytes('L',(212,58),data[1028:])
-        l,t,r,b=indices.point(list(data[7:1028:4])).getbbox()
-        l-=l%4
-        r=(r+3)//4*4
-        pixels=indices.crop((l,t,r,b)).tobytes()
-        offsets.append('{%d,%d}'%(l,264+t))
-        header=struct.pack('<I',10|((r-l)<<10)|((b-t)<<21))
+        if month == 12:
+            # 右寄せの柚子は余白を含めて配置し、輪郭の半透明部分を保つ。
+            data=yuzu
+            header,pixels=data[:4],data[1028:]
+            offsets.append('{108,267}')
+        else:
+            assert struct.unpack_from('<I',data)[0]==10|(212<<10)|(58<<21)
+            indices=Image.frombytes('L',(212,58),data[1028:])
+            l,t,r,b=indices.point(list(data[7:1028:4])).getbbox()
+            l-=l%4
+            r=(r+3)//4*4
+            pixels=indices.crop((l,t,r,b)).tobytes()
+            offsets.append('{%d,%d}'%(l,264+t))
+            header=struct.pack('<I',10|((r-l)<<10)|((b-t)<<21))
         for tone,settings in TONES.items():
             files[f'{PREFIX}fl{tone}{month}.bin']=header+palette(data[4:1028],*settings)+pixels
     key=PREFIX+'band11steps.lua'

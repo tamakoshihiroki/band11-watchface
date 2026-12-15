@@ -8,7 +8,7 @@ sys.path.insert(0,str(Path(sys.argv[1]).resolve()/"watchface-tool"))
 from watchface_tool import build,facebin
 
 from weather_seasons import adapt
-face_id='836419398'
+face_id='836419401'
 out=ROOT/'build/seasons'
 subprocess.run([sys.executable,ROOT/'src/tools/build_sky.py','--seasons'],check=True)
 sim=next((ROOT/'build').glob('watchsim-*/build/cmake/sim_server'))
@@ -57,13 +57,17 @@ def render(files,case,locale='ja_JP'):
 
 render(files,cases[0]).save(out/'preview.png')
 aod=records(facebin,files)
-adapt(files)
+from season_assets import save
+with Image.open(ROOT/'assets/faceb/months/yuzu.png') as yuzu:
+    assert yuzu.size == (104,52)
+    save(out/'yuzu.bin',yuzu)
+adapt(files,(out/'yuzu.bin').read_bytes())
 entries=sorted(files.items())
 idx,=[i for i,(key,_) in enumerate(entries) if key.endswith('.lua')]
-data=facebin.pack_face(entries,build.preview_bgra(out/'preview.png'),'Sky Seasons 398',face_id,aod,has_aod=True,sentinel_idx=idx)
+data=facebin.pack_face(entries,build.preview_bgra(out/'preview.png'),'Sky 401 yuzu',face_id,aod,has_aod=True,sentinel_idx=idx)
 decoded=facebin.unpack_face(data)
 assert decoded['has_aod'] and decoded['recs']==aod and decoded['files']==entries and decoded['face_id']==face_id
-assert len(data)<=4072895 and lua_files(data)==files
+assert len(data)<=4074351 and lua_files(data)==files
 print(len(data),len(files))
 files=lua_files(data)
 for case in cases:
