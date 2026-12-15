@@ -7,34 +7,43 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **晴れた日の朝・夕方・夜**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/spring.png" width="30%" alt="4月の朝。桜と「散歩日和です」">
-  <img src="docs/band11-gallery/836419401/dusk.png" width="30%" alt="12月の夕方。柚子と西に傾く太陽">
-  <img src="docs/band11-gallery/836419401/full.png" width="30%" alt="10月の夜。満月とすすき、「早めに寝よう」">
+  <img src="docs/band11-gallery/836419406/spring.png" width="30%" alt="4月の朝。桜と昨夜の睡眠時間">
+  <img src="docs/band11-gallery/836419406/dusk.png" width="30%" alt="12月の夕方。柚子と西に傾く太陽">
+  <img src="docs/band11-gallery/836419406/full.png" width="30%" alt="10月の夜。満月とすすき、「早めに寝よう」">
 </p>
 
 **曇り・本曇り・霧**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/maple.png" width="30%" alt="曇りの夕方に紅葉。あと380歩">
-  <img src="docs/band11-gallery/836419401/wisteria.png" width="30%" alt="本曇りの昼に藤の花">
-  <img src="docs/band11-gallery/836419401/fog.png" width="30%" alt="霧の朝、6℃">
+  <img src="docs/band11-gallery/836419406/maple.png" width="30%" alt="曇りの夕方に紅葉。あと380歩">
+  <img src="docs/band11-gallery/836419406/wisteria.png" width="30%" alt="本曇りの昼に藤の花">
+  <img src="docs/band11-gallery/836419406/fog.png" width="30%" alt="霧の朝、6℃">
 </p>
 
 **雨・雪・雷雨**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/hydrangea.png" width="30%" alt="雨の朝に紫陽花。「傘を持って」">
-  <img src="docs/band11-gallery/836419401/snow.png" width="30%" alt="雪の日の柚子。「今朝は冷える」">
-  <img src="docs/band11-gallery/836419401/storm.png" width="30%" alt="雷雨の昼。「深呼吸しよう」">
+  <img src="docs/band11-gallery/836419406/hydrangea.png" width="30%" alt="雨の朝に紫陽花。「傘を持って」">
+  <img src="docs/band11-gallery/836419406/snow.png" width="30%" alt="雪の日の柚子。「今朝は冷える」">
+  <img src="docs/band11-gallery/836419406/storm.png" width="30%" alt="雷雨の昼。「深呼吸しよう」">
 </p>
 
 **晴れた夜の月の満ち欠け**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/crescent.png" width="30%" alt="4月の細い月と桜">
-  <img src="docs/band11-gallery/836419401/quarter.png" width="30%" alt="7月の半月と青もみじ。13,665歩">
-  <img src="docs/band11-gallery/836419401/waning.png" width="30%" alt="12月の明け方。欠けていく月と柚子">
+  <img src="docs/band11-gallery/836419406/crescent.png" width="30%" alt="4月の細い月と桜">
+  <img src="docs/band11-gallery/836419406/quarter.png" width="30%" alt="7月の半月と青もみじ。13,665歩">
+  <img src="docs/band11-gallery/836419406/waning.png" width="30%" alt="12月の明け方。欠けていく月と柚子">
 </p>
+
+**夕方の散歩の提案とタップ操作**
+
+<p align="center">
+  <img src="docs/band11-gallery/836419406/walk.png" width="30%" alt="15時12分。歩数が目標の半分未満で「散歩しませんか」と表示">
+  <img src="docs/band11-gallery/836419406/taps.png" width="30%" alt="同じ時刻に天気と歩数をタップ。上に今日の6〜19℃、下にあと4,550歩と表示">
+</p>
+
+通常画面で**天気**をタップすると、上部に今日の最低・最高気温が表示されます。**歩数**をタップすると、下部に目標までの残り歩数が表示されます。両方を同時に見ることもできます。同じ場所をもう一度タップするとその欄が元に戻り、分が変わると両方とも元に戻ります。
 
 <details>
 <summary>1月から12月までの季節の景色を見る</summary>
@@ -42,33 +51,33 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **1月の雪山・2月の梅・3月の菜の花**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/m01.png" width="30%" alt="1月の雪山">
-  <img src="docs/band11-gallery/836419401/m02.png" width="30%" alt="2月の梅">
-  <img src="docs/band11-gallery/836419401/m03.png" width="30%" alt="3月の菜の花">
+  <img src="docs/band11-gallery/836419406/m01.png" width="30%" alt="1月の雪山">
+  <img src="docs/band11-gallery/836419406/m02.png" width="30%" alt="2月の梅">
+  <img src="docs/band11-gallery/836419406/m03.png" width="30%" alt="3月の菜の花">
 </p>
 
 **4月の桜・5月の藤・6月の紫陽花**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/m04.png" width="30%" alt="4月の桜">
-  <img src="docs/band11-gallery/836419401/m05.png" width="30%" alt="5月の藤">
-  <img src="docs/band11-gallery/836419401/m06.png" width="30%" alt="6月の紫陽花">
+  <img src="docs/band11-gallery/836419406/m04.png" width="30%" alt="4月の桜">
+  <img src="docs/band11-gallery/836419406/m05.png" width="30%" alt="5月の藤">
+  <img src="docs/band11-gallery/836419406/m06.png" width="30%" alt="6月の紫陽花">
 </p>
 
 **7月の青もみじ・8月のひまわり・9月のコスモス**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/m07.png" width="30%" alt="7月の青もみじ">
-  <img src="docs/band11-gallery/836419401/m08.png" width="30%" alt="8月のひまわり">
-  <img src="docs/band11-gallery/836419401/m09.png" width="30%" alt="9月のコスモス">
+  <img src="docs/band11-gallery/836419406/m07.png" width="30%" alt="7月の青もみじ">
+  <img src="docs/band11-gallery/836419406/m08.png" width="30%" alt="8月のひまわり">
+  <img src="docs/band11-gallery/836419406/m09.png" width="30%" alt="9月のコスモス">
 </p>
 
 **10月のすすき・11月の紅葉・12月の柚子**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/m10.png" width="30%" alt="10月のすすき">
-  <img src="docs/band11-gallery/836419401/m11.png" width="30%" alt="11月の紅葉">
-  <img src="docs/band11-gallery/836419401/m12.png" width="30%" alt="12月の柚子">
+  <img src="docs/band11-gallery/836419406/m10.png" width="30%" alt="10月のすすき">
+  <img src="docs/band11-gallery/836419406/m11.png" width="30%" alt="11月の紅葉">
+  <img src="docs/band11-gallery/836419406/m12.png" width="30%" alt="12月の柚子">
 </p>
 
 </details>
@@ -76,7 +85,7 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **通常画面（左）と常時表示（AOD・右）**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419401/rain.png" width="30%" alt="通常画面。雨の朝、8時25分、11℃。歩数や心拍数も表示">
+  <img src="docs/band11-gallery/836419406/rain.png" width="30%" alt="通常画面。雨の朝、8時25分、11℃。歩数やスタンド回数も表示">
   <img src="docs/band11-gallery/aod.png" width="30%" alt="常時表示。黒い背景に雨のアイコンと11℃、12月10日木曜日、8時25分を表示">
 </p>
 
@@ -98,13 +107,21 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 
 複数の研究をまとめた分析では、1日2,000歩の人に比べて、7,000歩の人は死亡や心血管疾患・認知症の発症リスクが低いことが報告されています。[The Lancet Public Health（2025年）](https://www.thelancet.com/journals/lanpub/article/PIIS2468-2667(25)00164-1/fulltext)
 
-リングの右に今日の歩数と目標までの進み具合、その下に心拍数を表示します。Mi Fitness で設定した目標まで残り500歩以内になると、「あと380歩」のように表示します。夕方に時計を見たときに「少し遠回りして帰ろうかな」と思えるようにしました。
+リングの右に今日の歩数を表示し、水色のバーで目標までの進み具合を示します。Mi Fitness で設定した目標まで残り500歩以内になると、「あと380歩」のように表示します。夕方に時計を見たときに「少し遠回りして帰ろうかな」と思えるようにしました。
+
+**スタンドで、座りっぱなしに気づく**
+
+朝にたくさん歩いても、午後はずっと座っていた。そんな日にも気づけるよう、歩数の下に椅子から立ち上がる人と上向きの矢印を置きました。黄色いバーは、1目盛りがスタンド目標の1回分です。回数はバンドが時間帯ごとに活動を認めた回数です。
+
+座っている時間の合計が長い人や、座り続ける時間が長い人ほど、死亡リスクが高いという関連が報告されています。[Annals of Internal Medicine（2017年）](https://www.acpjournals.org/doi/10.7326/M17-0212)
 
 **空模様や今日の運動に合わせて、歩き方を提案する**
 
-日没まで時間があり、気温や紫外線などの条件が合うと「散歩日和です」と表示します。歩数目標を達成した日でも、中・高強度の活動時間が目標の半分に届かず、7日間の活力スコアが100点未満なら「少し早歩きしよう」と提案します。
+日没まで時間があり、気温や紫外線などの条件が合うと「散歩日和です」と表示します。同じ条件で15時から19時前に歩数が目標の半分に届いていないときは、「散歩しませんか」と声をかけます。歩数目標を達成した日でも、中・高強度の活動時間が目標の半分に届かず、7日間の活力スコアが100点未満なら「少し早歩きしよう」と提案します。
 
-**睡眠が短かった日は、早めに休む**
+**朝に睡眠時間を確認し、睡眠が短かった日は早めに休む**
+
+朝6時から10時前までは、昨夜の睡眠時間を「睡眠 7時間19分」のように表示します。
 
 習慣的に睡眠時間が短い人は、標準的な睡眠時間の人に比べて死亡リスクが高いという研究があります。睡眠時間が6時間未満だった日は、18時以降に「早めに寝よう」と表示して、就寝を早めるきっかけを作ります。[SLEEP（2010年）](https://academic.oup.com/sleep/article/33/5/585/2454478)
 
@@ -122,13 +139,13 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 
 Xiaomi Smart Band 11で動作を確認しています。通常画面はバンドの言語に合わせて日本語・英語・中国語（簡体字・繁体字）に切り替わります。
 
-1. [band11-health-sky.face（約4.07 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419401/band11-health-sky.face) をダウンロードします。インストールには [AstroBox](https://astrobox.online/en/downloads) を使います。
+1. [band11-health-sky.face（約4.18 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419406/band11-health-sky.face) をダウンロードします。インストールには [AstroBox](https://astrobox.online/en/downloads) を使います。
 2. Mi Fitness でバンドを同期し、健康データを保存します。
 3. バンドの「設定」→「システム操作」→「新しいスマホに接続」を選び、ペアリング待ちにします。
 4. AstroBox でバンドに接続し、端末ページの「文字盤」→「＋」から、ダウンロードした `band11-health-sky.face` を選びます。
 5. インストールが終わったら、Mi Fitness に戻ってバンドを再接続します。
 
-同じ文字盤（ID `836419401`）を入れ直す場合は、先に別の文字盤に切り替えてから、古い版を削除してください。
+同じ文字盤（ID `836419406`）を入れ直す場合は、先に別の文字盤に切り替えてから、古い版を削除してください。
 
 転送中にタイムアウトした場合は、接続を確認して AstroBox の「Retry task」で再試行してください。
 

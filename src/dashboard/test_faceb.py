@@ -31,15 +31,19 @@ with tempfile.TemporaryDirectory() as tmp:
     script.write_text('os.date=function() return {year=2026,month=11,day=15,wday=1,hour=10,min=9} end')
     commands = [f"DOFILE {script}","INJECT_INT timeMinute 9"]
     for k,v in [("weatherCurrentWeather",0),("weatherCurrentTemperature",18),("weatherCurrentUVIndex",7),
-                ("healthSleepDuration",5),("healthHeartRate",72),("healthPressureIndex",28),
+                ("healthSleepDuration",5),("healthStandCount",6),("healthStandTarget",12),("healthPressureIndex",28),
                 ("healthStepCount",6842),("healthStepTarget",8000),("healthMiscSevenDaysVitalityValue",18),
                 ("systemStatusBattery",78)]:
         commands.append(f"INJECT_INT {k} {v}")
     commands += ["TICK 80","FRAME"]
-    tests = [("healthPressureIndex",80,(0,439,212,474)),("healthPressureIndex",28,(0,439,212,474)),("healthMiscSevenDaysVitalityValue",120,(6,324,102,420)),
+    tests = [("healthPressureIndex",80,(0,431,212,466)),("healthPressureIndex",28,(0,431,212,466)),("healthMiscSevenDaysVitalityValue",120,(6,324,102,420)),
              ("weatherCurrentTemperature",-3,(0,46,212,103)),("systemStatusBattery",15,(82,481,127,505)),
              ("systemStatusBattery",100,(82,481,127,505)),("systemStatusBattery",0,(82,481,127,505)),
              ("weatherCurrentWeather",3,(0,46,212,103)),("healthStepCount",0,(134,330,208,362))]
+    if (folder/"standup.bin").exists():
+        tests.extend([("healthStandCount",12,(103,376,199,418)),
+                      ("healthStandTarget",16,(105,412,194,418)),
+                      ("healthStandCount",0,(103,376,199,418))])
     for k,v,_ in tests: commands.extend([f"INJECT_INT {k} {v}","TICK 80","FRAME"])
     script2=folder/"evening.lua"
     script2.write_text('os.date=function() return {year=2026,month=12,day=10,wday=5,hour=16,min=23} end')
@@ -47,7 +51,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for k,v in [("weatherCurrentSunRiseHour",6),("weatherCurrentSunRiseMinute",39),
                 ("weatherCurrentSunSetHour",16),("weatherCurrentSunSetMinute",28),
                 ("weatherCurrentWeather",1),("weatherCurrentTemperature",8),("healthPressureIndex",28),
-                ("healthHeartRate",71),("healthMiscSevenDaysVitalityValue",25),("systemStatusBattery",92),
+                ("healthStandCount",10),("healthMiscSevenDaysVitalityValue",25),("systemStatusBattery",92),
                 ("healthSleepDuration",7),("healthStepCount",4400),("timeMinute",23)]:
         commands.append(f"INJECT_INT {k} {v}")
     commands+=["TICK 80","FRAME"]
@@ -81,7 +85,7 @@ with tempfile.TemporaryDirectory() as tmp:
             commands.extend([f"INJECT_INT healthStepCount {steps}", "TICK 80", "FRAME"])
         result = subprocess.run([sim,folder,tmp+"/","0"],input=("\n".join(commands+["QUIT"])+"\n").encode(),
                                 capture_output=True,check=True)
-        crops = [Image.frombytes("RGBA",(212,520),part[:440960]).crop((0,439,212,474)).tobytes()
+        crops = [Image.frombytes("RGBA",(212,520),part[:440960]).crop((0,431,212,466)).tobytes()
                  for part in result.stdout.split(b"FRAME 440960\n")[1:]]
         assert len(crops)==5 and crops[0]==crops[4] and len(set(crops))==4
         print("残り501・500・380・1・0歩の表示切替 OK")
