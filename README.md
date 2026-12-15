@@ -120,7 +120,7 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 
 ## インストールの仕方
 
-Xiaomi Smart Band 11で前版（836419398）の動作を確認しています。最新版（836419401）は12月の景色を柚子に変更し、シミュレーターで表示を確認しました。通常画面はバンドの言語に合わせて日本語・英語・中国語（簡体字・繁体字）に切り替わります。
+Xiaomi Smart Band 11で動作を確認しています。通常画面はバンドの言語に合わせて日本語・英語・中国語（簡体字・繁体字）に切り替わります。
 
 1. [band11-health-sky.face（約4.07 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419401/band11-health-sky.face) をダウンロードします。インストールには [AstroBox](https://astrobox.online/en/downloads) を使います。
 2. Mi Fitness でバンドを同期し、健康データを保存します。
