@@ -1,3 +1,5 @@
+**日本語** · [English](README.en.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
 # 季節と空模様で景色が変わる、健康の増進を応援する文字盤 | Xiaomi Smart Band 11
 
 Xiaomi Smart Band 11向けの文字盤を作りました。
