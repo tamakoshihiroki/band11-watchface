@@ -7,40 +7,40 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **晴れた日の朝・夕方・夜**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/spring.png" width="30%" alt="4月の朝。桜と昨夜の睡眠時間">
-  <img src="docs/band11-gallery/836419407/dusk.png" width="30%" alt="12月の夕方。柚子と西に傾く太陽">
-  <img src="docs/band11-gallery/836419407/full.png" width="30%" alt="10月の夜。満月とすすき、「早めに寝よう」">
+  <img src="docs/band11-gallery/836419408/spring.png" width="30%" alt="4月の朝。桜と昨夜の睡眠時間">
+  <img src="docs/band11-gallery/836419408/dusk.png" width="30%" alt="12月の夕方。柚子と西に傾く太陽">
+  <img src="docs/band11-gallery/836419408/full.png" width="30%" alt="10月の夜。満月とすすき、「早めに寝よう」">
 </p>
 
 **曇り・本曇り・霧**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/maple.png" width="30%" alt="曇りの夕方に紅葉。あと380歩">
-  <img src="docs/band11-gallery/836419407/wisteria.png" width="30%" alt="本曇りの昼に藤の花">
-  <img src="docs/band11-gallery/836419407/fog.png" width="30%" alt="霧の朝、6℃">
+  <img src="docs/band11-gallery/836419408/maple.png" width="30%" alt="曇りの夕方に紅葉。あと380歩">
+  <img src="docs/band11-gallery/836419408/wisteria.png" width="30%" alt="本曇りの昼に藤の花">
+  <img src="docs/band11-gallery/836419408/fog.png" width="30%" alt="霧の朝、6℃">
 </p>
 
 **雨・雪・雷雨**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/hydrangea.png" width="30%" alt="雨の朝に紫陽花。「傘を持って」">
-  <img src="docs/band11-gallery/836419407/snow.png" width="30%" alt="雪の日の柚子。「今朝は冷える」">
-  <img src="docs/band11-gallery/836419407/storm.png" width="30%" alt="雷雨の昼。「深呼吸しよう」">
+  <img src="docs/band11-gallery/836419408/hydrangea.png" width="30%" alt="雨の朝に紫陽花。「傘を持って」">
+  <img src="docs/band11-gallery/836419408/snow.png" width="30%" alt="雪の日の柚子。「今朝は冷える」">
+  <img src="docs/band11-gallery/836419408/storm.png" width="30%" alt="雷雨の昼。「深呼吸しよう」">
 </p>
 
 **晴れた夜の月の満ち欠け**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/crescent.png" width="30%" alt="4月の細い月と桜">
-  <img src="docs/band11-gallery/836419407/quarter.png" width="30%" alt="7月の半月と青もみじ。13,665歩">
-  <img src="docs/band11-gallery/836419407/waning.png" width="30%" alt="12月の明け方。欠けていく月と柚子">
+  <img src="docs/band11-gallery/836419408/crescent.png" width="30%" alt="4月の細い月と桜">
+  <img src="docs/band11-gallery/836419408/quarter.png" width="30%" alt="7月の半月と青もみじ。13,665歩">
+  <img src="docs/band11-gallery/836419408/waning.png" width="30%" alt="12月の明け方。欠けていく月と柚子">
 </p>
 
 **夕方の散歩の提案とタップ操作**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/walk.png" width="30%" alt="15時12分。歩数が目標の半分未満で「散歩しませんか」と表示">
-  <img src="docs/band11-gallery/836419407/taps.png" width="30%" alt="同じ時刻に天気と歩数をタップ。上に今日の6〜19℃、下にあと4,550歩と表示">
+  <img src="docs/band11-gallery/836419408/walk.png" width="30%" alt="15時12分。歩数が目標の半分未満で「散歩しませんか」と表示">
+  <img src="docs/band11-gallery/836419408/taps.png" width="30%" alt="同じ時刻に天気と歩数をタップ。上に今日の6〜19℃、下にあと4,550歩と表示">
 </p>
 
 通常画面で**天気**をタップすると、上部に今日の最低・最高気温が表示されます。**歩数**をタップすると、下部に目標までの残り歩数が表示されます。両方を同時に見ることもできます。同じ場所をもう一度タップするとその欄が元に戻り、分が変わると両方とも元に戻ります。
@@ -51,33 +51,33 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **1月の雪山・2月の梅・3月の菜の花**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/m01.png" width="30%" alt="1月の雪山">
-  <img src="docs/band11-gallery/836419407/m02.png" width="30%" alt="2月の梅">
-  <img src="docs/band11-gallery/836419407/m03.png" width="30%" alt="3月の菜の花">
+  <img src="docs/band11-gallery/836419408/m01.png" width="30%" alt="1月の雪山">
+  <img src="docs/band11-gallery/836419408/m02.png" width="30%" alt="2月の梅">
+  <img src="docs/band11-gallery/836419408/m03.png" width="30%" alt="3月の菜の花">
 </p>
 
 **4月の桜・5月の藤・6月の紫陽花**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/m04.png" width="30%" alt="4月の桜">
-  <img src="docs/band11-gallery/836419407/m05.png" width="30%" alt="5月の藤">
-  <img src="docs/band11-gallery/836419407/m06.png" width="30%" alt="6月の紫陽花">
+  <img src="docs/band11-gallery/836419408/m04.png" width="30%" alt="4月の桜">
+  <img src="docs/band11-gallery/836419408/m05.png" width="30%" alt="5月の藤">
+  <img src="docs/band11-gallery/836419408/m06.png" width="30%" alt="6月の紫陽花">
 </p>
 
 **7月の青もみじ・8月のひまわり・9月のコスモス**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/m07.png" width="30%" alt="7月の青もみじ">
-  <img src="docs/band11-gallery/836419407/m08.png" width="30%" alt="8月のひまわり">
-  <img src="docs/band11-gallery/836419407/m09.png" width="30%" alt="9月のコスモス">
+  <img src="docs/band11-gallery/836419408/m07.png" width="30%" alt="7月の青もみじ">
+  <img src="docs/band11-gallery/836419408/m08.png" width="30%" alt="8月のひまわり">
+  <img src="docs/band11-gallery/836419408/m09.png" width="30%" alt="9月のコスモス">
 </p>
 
 **10月のすすき・11月の紅葉・12月の柚子**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/m10.png" width="30%" alt="10月のすすき">
-  <img src="docs/band11-gallery/836419407/m11.png" width="30%" alt="11月の紅葉">
-  <img src="docs/band11-gallery/836419407/m12.png" width="30%" alt="12月の柚子">
+  <img src="docs/band11-gallery/836419408/m10.png" width="30%" alt="10月のすすき">
+  <img src="docs/band11-gallery/836419408/m11.png" width="30%" alt="11月の紅葉">
+  <img src="docs/band11-gallery/836419408/m12.png" width="30%" alt="12月の柚子">
 </p>
 
 </details>
@@ -85,7 +85,7 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 **通常画面（左）と常時表示（AOD・右）**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419407/rain.png" width="30%" alt="通常画面。雨の朝、8時25分、11℃。歩数やスタンド回数も表示">
+  <img src="docs/band11-gallery/836419408/rain.png" width="30%" alt="通常画面。雨の朝、8時25分、11℃。歩数やスタンド回数も表示">
   <img src="docs/band11-gallery/aod.png" width="30%" alt="常時表示。黒い背景に雨のアイコンと11℃、12月10日木曜日、8時25分を表示">
 </p>
 
@@ -139,13 +139,13 @@ Xiaomi Smart Band 11向けの文字盤を作りました。
 
 Xiaomi Smart Band 11で動作を確認しています。通常画面はバンドの言語に合わせて日本語・英語・中国語（簡体字・繁体字）に切り替わります。
 
-1. [band11-health-sky.face（約4.21 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419407/band11-health-sky.face) をダウンロードします。インストールには [AstroBox](https://astrobox.online/en/downloads) を使います。
+1. [band11-health-sky.face（約4.26 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419408/band11-health-sky.face) をダウンロードします。インストールには [AstroBox](https://astrobox.online/en/downloads) を使います。
 2. Mi Fitness でバンドを同期し、健康データを保存します。
 3. バンドの「設定」→「システム操作」→「新しいスマホに接続」を選び、ペアリング待ちにします。
 4. AstroBox でバンドに接続し、端末ページの「文字盤」→「＋」から、ダウンロードした `band11-health-sky.face` を選びます。
 5. インストールが終わったら、Mi Fitness に戻ってバンドを再接続します。
 
-同じ文字盤（ID `836419407`）を入れ直す場合は、先に別の文字盤に切り替えてから、古い版を削除してください。
+同じ文字盤（ID `836419408`）を入れ直す場合は、先に別の文字盤に切り替えてから、古い版を削除してください。
 
 転送中にタイムアウトした場合は、接続を確認して AstroBox の「Retry task」で再試行してください。
 
