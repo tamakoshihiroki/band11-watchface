@@ -159,7 +159,7 @@
 
 ## 安装方法
 
-411 版已在 Xiaomi Smart Band 11 上通过实机测试。412 版将英文和中文的日期与星期整体居中，已在模拟器中确认显示效果。主屏幕会跟随手环的语言设置，支持日语、英语、简体中文和繁体中文。
+已在 Xiaomi Smart Band 11 上通过实机测试。主屏幕会跟随手环的语言设置，支持日语、英语、简体中文和繁体中文。
 
 1. 下载 [band11-health-sky.face（约 4.37 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419412/band11-health-sky.face)，并安装 [AstroBox](https://astrobox.online/en/downloads)。
 2. 打开 Mi Fitness，同步手环并保存健康数据。

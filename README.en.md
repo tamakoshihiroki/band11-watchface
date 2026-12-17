@@ -159,7 +159,7 @@ Weather prompts appear when relevant, such as “Use sunscreen” on high-UV day
 
 ## Installation
 
-Version 411 was tested on Xiaomi Smart Band 11. Version 412 centers the date and weekday in English and Chinese. This layout was verified in the simulator. The main screen follows the band’s language setting and supports Japanese, English, Simplified Chinese and Traditional Chinese.
+Tested on Xiaomi Smart Band 11. The main screen follows the band’s language setting and supports Japanese, English, Simplified Chinese and Traditional Chinese.
 
 1. Download [band11-health-sky.face (4.37 MB)](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419412/band11-health-sky.face) and install [AstroBox](https://astrobox.online/en/downloads).
 2. Sync your band with Mi Fitness to save your health data.
