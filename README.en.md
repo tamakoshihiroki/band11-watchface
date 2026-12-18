@@ -9,40 +9,48 @@ I made this watch face for Xiaomi Smart Band 11 to help turn health data into ev
 **Clear skies from morning to night**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/spring.png" width="30%" alt="April cherry blossoms and last night’s sleep">
-  <img src="docs/band11-gallery/836419412/en/dusk.png" width="30%" alt="Yuzu at sunset in December">
-  <img src="docs/band11-gallery/836419412/en/full.png" width="30%" alt="October full moon, silver grass and a reminder to sleep earlier">
+  <img src="docs/band11-gallery/836419413/en/spring.png" width="30%" alt="April cherry blossoms and last night’s sleep">
+  <img src="docs/band11-gallery/836419413/en/dusk.png" width="30%" alt="Yuzu at sunset in December">
+  <img src="docs/band11-gallery/836419413/en/full.png" width="30%" alt="October full moon, silver grass and a reminder to sleep earlier">
+</p>
+
+**A clear evening with sunset at 6:10 pm**
+
+<p align="center">
+  <img src="docs/band11-gallery/836419413/en/sunset55.png" width="30%" alt="17:15 · 55 minutes before sunset">
+  <img src="docs/band11-gallery/836419413/en/sunset10.png" width="30%" alt="18:00 · 10 minutes before sunset">
+  <img src="docs/band11-gallery/836419413/en/afterglow.png" width="30%" alt="18:20 · Afterglow 10 minutes after sunset">
 </p>
 
 **Clouds, overcast skies and fog**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/maple.png" width="30%" alt="Autumn leaves under clouds with 380 steps left">
-  <img src="docs/band11-gallery/836419412/en/wisteria.png" width="30%" alt="Wisteria on an overcast afternoon">
-  <img src="docs/band11-gallery/836419412/en/fog.png" width="30%" alt="A foggy morning at 6°C">
+  <img src="docs/band11-gallery/836419413/en/maple.png" width="30%" alt="Autumn leaves under clouds with 380 steps left">
+  <img src="docs/band11-gallery/836419413/en/wisteria.png" width="30%" alt="Wisteria on an overcast afternoon">
+  <img src="docs/band11-gallery/836419413/en/fog.png" width="30%" alt="A foggy morning at 6°C">
 </p>
 
 **Rain, snow and thunderstorms**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/hydrangea.png" width="30%" alt="Hydrangeas in the rain and an umbrella reminder">
-  <img src="docs/band11-gallery/836419412/en/snow.png" width="30%" alt="Yuzu in snow on a cold morning">
-  <img src="docs/band11-gallery/836419412/en/storm.png" width="30%" alt="A thunderstorm and a reminder to breathe slowly">
+  <img src="docs/band11-gallery/836419413/en/hydrangea.png" width="30%" alt="Hydrangeas in the rain and an umbrella reminder">
+  <img src="docs/band11-gallery/836419413/en/snow.png" width="30%" alt="Yuzu in snow on a cold morning">
+  <img src="docs/band11-gallery/836419413/en/storm.png" width="30%" alt="A thunderstorm and a reminder to breathe slowly">
 </p>
 
 **Moon phases on clear nights**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/crescent.png" width="30%" alt="An April crescent above cherry blossoms">
-  <img src="docs/band11-gallery/836419412/en/quarter.png" width="30%" alt="A half moon, green maples and 13,665 steps in July">
-  <img src="docs/band11-gallery/836419412/en/waning.png" width="30%" alt="A waning moon and yuzu before dawn in December">
+  <img src="docs/band11-gallery/836419413/en/crescent.png" width="30%" alt="An April crescent above cherry blossoms">
+  <img src="docs/band11-gallery/836419413/en/quarter.png" width="30%" alt="A half moon, green maples and 13,665 steps in July">
+  <img src="docs/band11-gallery/836419413/en/waning.png" width="30%" alt="A waning moon and yuzu before dawn in December">
 </p>
 
 **An afternoon walk and a closer look at your day**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/walk.png" width="30%" alt="An invitation to walk at 3:12 pm with less than half the step goal reached">
-  <img src="docs/band11-gallery/836419412/en/taps.png" width="30%" alt="Today’s range of 6–19°C and 4,550 steps left">
+  <img src="docs/band11-gallery/836419413/en/walk.png" width="30%" alt="An invitation to walk at 3:12 pm with less than half the step goal reached">
+  <img src="docs/band11-gallery/836419413/en/taps.png" width="30%" alt="Today’s range of 6–19°C and 4,550 steps left">
 </p>
 
 Tap the **weather** to see today’s low and high at the top. Tap your **step count** to see how many steps you have left at the bottom.
@@ -50,8 +58,8 @@ Tap the **weather** to see today’s low and high at the top. Tap your **step co
 **Today’s Vitality points and standing progress**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/vitality.png" width="30%" alt="68 Vitality points over seven days, including 12 today">
-  <img src="docs/band11-gallery/836419412/en/stand.png" width="30%" alt="Three more active hours to reach the standing goal">
+  <img src="docs/band11-gallery/836419413/en/vitality.png" width="30%" alt="68 Vitality points over seven days, including 12 today">
+  <img src="docs/band11-gallery/836419413/en/stand.png" width="30%" alt="Three more active hours to reach the standing goal">
 </p>
 
 Tap the **Vitality ring** to see the points you earned today alongside your seven-day total. Tap the **standing count** to see how many more hours of activity you need to reach your standing goal.
@@ -61,8 +69,8 @@ You can keep the weather details visible while checking your activity. Tap the s
 **A gold star when you reach a goal**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/walked.png" width="30%" alt="A gold star for reaching the step goal">
-  <img src="docs/band11-gallery/836419412/en/all.png" width="30%" alt="A gold star for meeting all three goals">
+  <img src="docs/band11-gallery/836419413/en/walked.png" width="30%" alt="A gold star for reaching the step goal">
+  <img src="docs/band11-gallery/836419413/en/all.png" width="30%" alt="A gold star for meeting all three goals">
 </p>
 
 Reach both your step and standing goals and you’ll see “Great day!” If your seven-day Vitality score also reaches 100, you’ll see “All goals met!” From 6 pm until 10 pm, the watch face highlights the day’s achievements. Sleep and rest reminders take priority.
@@ -73,33 +81,33 @@ Reach both your step and standing goals and you’ll see “Great day!” If you
 **January snowcapped peaks · February plum blossoms · March rapeseed flowers**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/m01.png" width="30%" alt="January snowcapped peaks">
-  <img src="docs/band11-gallery/836419412/en/m02.png" width="30%" alt="February plum blossoms">
-  <img src="docs/band11-gallery/836419412/en/m03.png" width="30%" alt="March rapeseed flowers">
+  <img src="docs/band11-gallery/836419413/en/m01.png" width="30%" alt="January snowcapped peaks">
+  <img src="docs/band11-gallery/836419413/en/m02.png" width="30%" alt="February plum blossoms">
+  <img src="docs/band11-gallery/836419413/en/m03.png" width="30%" alt="March rapeseed flowers">
 </p>
 
 **April cherry blossoms · May wisteria · June hydrangeas**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/m04.png" width="30%" alt="April cherry blossoms">
-  <img src="docs/band11-gallery/836419412/en/m05.png" width="30%" alt="May wisteria">
-  <img src="docs/band11-gallery/836419412/en/m06.png" width="30%" alt="June hydrangeas">
+  <img src="docs/band11-gallery/836419413/en/m04.png" width="30%" alt="April cherry blossoms">
+  <img src="docs/band11-gallery/836419413/en/m05.png" width="30%" alt="May wisteria">
+  <img src="docs/band11-gallery/836419413/en/m06.png" width="30%" alt="June hydrangeas">
 </p>
 
 **July green maple leaves · August sunflowers · September cosmos**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/m07.png" width="30%" alt="July green maple leaves">
-  <img src="docs/band11-gallery/836419412/en/m08.png" width="30%" alt="August sunflowers">
-  <img src="docs/band11-gallery/836419412/en/m09.png" width="30%" alt="September cosmos">
+  <img src="docs/band11-gallery/836419413/en/m07.png" width="30%" alt="July green maple leaves">
+  <img src="docs/band11-gallery/836419413/en/m08.png" width="30%" alt="August sunflowers">
+  <img src="docs/band11-gallery/836419413/en/m09.png" width="30%" alt="September cosmos">
 </p>
 
 **October silver grass · November autumn leaves · December yuzu**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/m10.png" width="30%" alt="October silver grass">
-  <img src="docs/band11-gallery/836419412/en/m11.png" width="30%" alt="November autumn leaves">
-  <img src="docs/band11-gallery/836419412/en/m12.png" width="30%" alt="December yuzu">
+  <img src="docs/band11-gallery/836419413/en/m10.png" width="30%" alt="October silver grass">
+  <img src="docs/band11-gallery/836419413/en/m11.png" width="30%" alt="November autumn leaves">
+  <img src="docs/band11-gallery/836419413/en/m12.png" width="30%" alt="December yuzu">
 </p>
 
 </details>
@@ -107,7 +115,7 @@ Reach both your step and standing goals and you’ll see “Great day!” If you
 **Main screen (left) and always-on display (right)**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/en/rain.png" width="30%" alt="Main screen at 8:25 am in the rain, 11°C, with steps and standing progress">
+  <img src="docs/band11-gallery/836419413/en/rain.png" width="30%" alt="Main screen at 8:25 am in the rain, 11°C, with steps and standing progress">
   <img src="docs/band11-gallery/aod.png" width="30%" alt="Always-on display on Thursday, December 10 at 8:25 am with rain and 11°C">
 </p>
 
@@ -149,7 +157,7 @@ Habitually short sleep has been associated with a higher risk of death compared 
 
 ### Watch the sky and seasons change
 
-The sky changes with the weather and time of day, from blue skies through dusk to a field of stars. On clear days, the sun moves across the sky. On clear nights, a white moon with visible surface markings cycles through 30 phases.
+The sky changes with the weather and time of day, from blue skies through dusk to a field of stars. On clear days, the sun moves across a bright blue sky. In the hour before sunset, it sinks toward the mountains. A warm glow lingers for another 30 minutes. On clear nights, a white moon with visible surface markings cycles through 30 phases.
 
 The scene below the time changes each month, from cherry blossoms in spring to summer sunflowers, autumn leaves and winter yuzu or snowy peaks. Look for maples under cloudy skies or hydrangeas in the rain. In thunderstorms and fog, the seasonal scenery fades out so the weather is easier to see.
 
@@ -161,13 +169,13 @@ Weather prompts appear when relevant, such as “Use sunscreen” on high-UV day
 
 Tested on Xiaomi Smart Band 11. The main screen follows the band’s language setting and supports Japanese, English, Simplified Chinese and Traditional Chinese.
 
-1. Download [band11-health-sky.face (4.37 MB)](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419412/band11-health-sky.face) and install [AstroBox](https://astrobox.online/en/downloads).
+1. Download [band11-health-sky.face (4.59 MB)](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419413/band11-health-sky.face) and install [AstroBox](https://astrobox.online/en/downloads).
 2. Sync your band with Mi Fitness to save your health data.
 3. On the band, go to **Settings → System → Connect to a new phone** to enter pairing mode.
 4. Connect to the band in AstroBox. On the device page, open **Watch faces**, tap **+** and choose the downloaded `band11-health-sky.face` file.
 5. When installation finishes, reconnect the band in Mi Fitness.
 
-If you’re reinstalling this watch face (ID `836419412`), switch to a different face first, then delete the old copy.
+If you’re reinstalling this watch face (ID `836419413`), switch to a different face first, then delete the old copy.
 
 If the transfer times out, check the connection and select **Retry task** in AstroBox.
 
