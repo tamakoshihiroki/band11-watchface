@@ -9,40 +9,48 @@
 **晴天的早晨、傍晚和夜晚**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/spring.png" width="30%" alt="四月清晨的櫻花和昨晚的睡眠時間">
-  <img src="docs/band11-gallery/836419412/zh-TW/dusk.png" width="30%" alt="十二月的香柚和落日">
-  <img src="docs/band11-gallery/836419412/zh-TW/full.png" width="30%" alt="十月的滿月與芒草，提示早點休息">
+  <img src="docs/band11-gallery/836419413/zh-TW/spring.png" width="30%" alt="四月清晨的櫻花和昨晚的睡眠時間">
+  <img src="docs/band11-gallery/836419413/zh-TW/dusk.png" width="30%" alt="十二月的香柚和落日">
+  <img src="docs/band11-gallery/836419413/zh-TW/full.png" width="30%" alt="十月的滿月與芒草，提示早點休息">
+</p>
+
+**晴天的黃昏（當天日落時間為 18:10）**
+
+<p align="center">
+  <img src="docs/band11-gallery/836419413/zh-TW/sunset55.png" width="30%" alt="17:15 · 日落前 55 分鐘">
+  <img src="docs/band11-gallery/836419413/zh-TW/sunset10.png" width="30%" alt="18:00 · 日落前 10 分鐘">
+  <img src="docs/band11-gallery/836419413/zh-TW/afterglow.png" width="30%" alt="18:20 · 日落後 10 分鐘的晚霞">
 </p>
 
 **多雲、陰天和大霧**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/maple.png" width="30%" alt="多雲的傍晚，紅葉下顯示還差 380 步">
-  <img src="docs/band11-gallery/836419412/zh-TW/wisteria.png" width="30%" alt="陰天午後的紫藤">
-  <img src="docs/band11-gallery/836419412/zh-TW/fog.png" width="30%" alt="大霧瀰漫的早晨，氣溫 6℃">
+  <img src="docs/band11-gallery/836419413/zh-TW/maple.png" width="30%" alt="多雲的傍晚，紅葉下顯示還差 380 步">
+  <img src="docs/band11-gallery/836419413/zh-TW/wisteria.png" width="30%" alt="陰天午後的紫藤">
+  <img src="docs/band11-gallery/836419413/zh-TW/fog.png" width="30%" alt="大霧瀰漫的早晨，氣溫 6℃">
 </p>
 
 **雨、雪和雷雨**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/hydrangea.png" width="30%" alt="雨中的繡球花和帶傘提示">
-  <img src="docs/band11-gallery/836419412/zh-TW/snow.png" width="30%" alt="雪天的香柚和早晨低溫提示">
-  <img src="docs/band11-gallery/836419412/zh-TW/storm.png" width="30%" alt="雷雨天的深呼吸提示">
+  <img src="docs/band11-gallery/836419413/zh-TW/hydrangea.png" width="30%" alt="雨中的繡球花和帶傘提示">
+  <img src="docs/band11-gallery/836419413/zh-TW/snow.png" width="30%" alt="雪天的香柚和早晨低溫提示">
+  <img src="docs/band11-gallery/836419413/zh-TW/storm.png" width="30%" alt="雷雨天的深呼吸提示">
 </p>
 
 **晴夜的月相變化**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/crescent.png" width="30%" alt="四月的彎月和櫻花">
-  <img src="docs/band11-gallery/836419412/zh-TW/quarter.png" width="30%" alt="七月的半月、綠楓和 13,665 步">
-  <img src="docs/band11-gallery/836419412/zh-TW/waning.png" width="30%" alt="十二月黎明前的殘月和香柚">
+  <img src="docs/band11-gallery/836419413/zh-TW/crescent.png" width="30%" alt="四月的彎月和櫻花">
+  <img src="docs/band11-gallery/836419413/zh-TW/quarter.png" width="30%" alt="七月的半月、綠楓和 13,665 步">
+  <img src="docs/band11-gallery/836419413/zh-TW/waning.png" width="30%" alt="十二月黎明前的殘月和香柚">
 </p>
 
 **午後散步提示與輕觸操作**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/walk.png" width="30%" alt="15:12 時步數不足目標的一半，提示去散步">
-  <img src="docs/band11-gallery/836419412/zh-TW/taps.png" width="30%" alt="今天氣溫 6 至 19℃，還差 4,550 步">
+  <img src="docs/band11-gallery/836419413/zh-TW/walk.png" width="30%" alt="15:12 時步數不足目標的一半，提示去散步">
+  <img src="docs/band11-gallery/836419413/zh-TW/taps.png" width="30%" alt="今天氣溫 6 至 19℃，還差 4,550 步">
 </p>
 
 輕觸**天氣**，上方會顯示今天的最低和最高氣溫。輕觸**步數**，下方會顯示距離目標還差多少步。
@@ -50,8 +58,8 @@
 **查看今天的活力值和站立進度**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/vitality.png" width="30%" alt="近 7 天活力值 68 分，今天獲得 12 分">
-  <img src="docs/band11-gallery/836419412/zh-TW/stand.png" width="30%" alt="距離站立目標還差 3 次">
+  <img src="docs/band11-gallery/836419413/zh-TW/vitality.png" width="30%" alt="近 7 天活力值 68 分，今天獲得 12 分">
+  <img src="docs/band11-gallery/836419413/zh-TW/stand.png" width="30%" alt="距離站立目標還差 3 次">
 </p>
 
 輕觸**活力圓環**，可以同時看到近 7 天的活力值和今天獲得的分數。輕觸**站立次數**，就能看到距離站立目標還差幾次。
@@ -61,8 +69,8 @@
 **達成目標，點亮金色星星**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/walked.png" width="30%" alt="步數達標後輕觸步數，出現一顆金色星星">
-  <img src="docs/band11-gallery/836419412/zh-TW/all.png" width="30%" alt="步數、站立和活力值全部達標">
+  <img src="docs/band11-gallery/836419413/zh-TW/walked.png" width="30%" alt="步數達標後輕觸步數，出現一顆金色星星">
+  <img src="docs/band11-gallery/836419413/zh-TW/all.png" width="30%" alt="步數、站立和活力值全部達標">
 </p>
 
 步數和站立都達標時，錶面會顯示「今天真棒」。如果近 7 天的活力值也達到 100 分，就會顯示「全部達成」。每天 18:00 至 21:59，錶面會提醒你回顧當天的成果。睡眠和休息提示會優先顯示。
@@ -73,33 +81,33 @@
 **1 月的雪山 · 2 月的梅花 · 3 月的油菜花**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/m01.png" width="30%" alt="1 月的雪山">
-  <img src="docs/band11-gallery/836419412/zh-TW/m02.png" width="30%" alt="2 月的梅花">
-  <img src="docs/band11-gallery/836419412/zh-TW/m03.png" width="30%" alt="3 月的油菜花">
+  <img src="docs/band11-gallery/836419413/zh-TW/m01.png" width="30%" alt="1 月的雪山">
+  <img src="docs/band11-gallery/836419413/zh-TW/m02.png" width="30%" alt="2 月的梅花">
+  <img src="docs/band11-gallery/836419413/zh-TW/m03.png" width="30%" alt="3 月的油菜花">
 </p>
 
 **4 月的櫻花 · 5 月的紫藤 · 6 月的繡球花**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/m04.png" width="30%" alt="4 月的櫻花">
-  <img src="docs/band11-gallery/836419412/zh-TW/m05.png" width="30%" alt="5 月的紫藤">
-  <img src="docs/band11-gallery/836419412/zh-TW/m06.png" width="30%" alt="6 月的繡球花">
+  <img src="docs/band11-gallery/836419413/zh-TW/m04.png" width="30%" alt="4 月的櫻花">
+  <img src="docs/band11-gallery/836419413/zh-TW/m05.png" width="30%" alt="5 月的紫藤">
+  <img src="docs/band11-gallery/836419413/zh-TW/m06.png" width="30%" alt="6 月的繡球花">
 </p>
 
 **7 月的綠楓 · 8 月的向日葵 · 9 月的波斯菊**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/m07.png" width="30%" alt="7 月的綠楓">
-  <img src="docs/band11-gallery/836419412/zh-TW/m08.png" width="30%" alt="8 月的向日葵">
-  <img src="docs/band11-gallery/836419412/zh-TW/m09.png" width="30%" alt="9 月的波斯菊">
+  <img src="docs/band11-gallery/836419413/zh-TW/m07.png" width="30%" alt="7 月的綠楓">
+  <img src="docs/band11-gallery/836419413/zh-TW/m08.png" width="30%" alt="8 月的向日葵">
+  <img src="docs/band11-gallery/836419413/zh-TW/m09.png" width="30%" alt="9 月的波斯菊">
 </p>
 
 **10 月的芒草 · 11 月的紅葉 · 12 月的香柚**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/m10.png" width="30%" alt="10 月的芒草">
-  <img src="docs/band11-gallery/836419412/zh-TW/m11.png" width="30%" alt="11 月的紅葉">
-  <img src="docs/band11-gallery/836419412/zh-TW/m12.png" width="30%" alt="12 月的香柚">
+  <img src="docs/band11-gallery/836419413/zh-TW/m10.png" width="30%" alt="10 月的芒草">
+  <img src="docs/band11-gallery/836419413/zh-TW/m11.png" width="30%" alt="11 月的紅葉">
+  <img src="docs/band11-gallery/836419413/zh-TW/m12.png" width="30%" alt="12 月的香柚">
 </p>
 
 </details>
@@ -107,7 +115,7 @@
 **主螢幕（左）和螢幕恆亮顯示（右）**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419412/zh-TW/rain.png" width="30%" alt="雨天早晨 8:25 的主螢幕，顯示氣溫 11℃、步數及站立次數">
+  <img src="docs/band11-gallery/836419413/zh-TW/rain.png" width="30%" alt="雨天早晨 8:25 的主螢幕，顯示氣溫 11℃、步數及站立次數">
   <img src="docs/band11-gallery/aod.png" width="30%" alt="螢幕恆亮顯示，12 月 10 日星期四 8:25，雨，11℃">
 </p>
 
@@ -149,7 +157,7 @@
 
 ### 感受季節與天空的變化
 
-從白天的藍天到傍晚的暮色，再到夜裡的星空，背景會隨天氣和時間變化。晴天，太陽在天空中移動。晴夜，白色的月亮上能看見深淺不一的紋理，月相分為 30 個階段。
+從白天的藍天到傍晚的暮色，再到夜裡的星空，背景會隨天氣和時間變化。晴天，太陽劃過明亮的藍天。日落前一小時，太陽開始往遠山落下。日落後，晚霞還會停留 30 分鐘。晴夜，白色的月亮上能看見深淺不一的紋理，月相分為 30 個階段。
 
 時間下方的景色每月更換。春天有櫻花，夏天有向日葵，秋天有紅葉，冬天有香柚和雪山。多雲時能看到紅楓，雨天能看到繡球花。遇到雷雨或大霧時，錶面會隱藏季節景物，讓天氣變化更醒目。
 
@@ -161,13 +169,13 @@
 
 已在 Xiaomi Smart Band 11 上通過實機測試。主螢幕會跟隨手環的語言設定，支援日文、英文、簡體中文和繁體中文。
 
-1. 下載 [band11-health-sky.face（約 4.37 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419412/band11-health-sky.face)，並安裝 [AstroBox](https://astrobox.online/en/downloads)。
+1. 下載 [band11-health-sky.face（約 4.59 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419413/band11-health-sky.face)，並安裝 [AstroBox](https://astrobox.online/en/downloads)。
 2. 開啟 Mi Fitness，同步手環並儲存健康資料。
 3. 在手環上依次選擇「設定」→「系統操作」→「連線至新手機」，讓手環進入等待配對狀態。
 4. 在 AstroBox 中連線至手環，進入裝置頁面，選擇「錶面」→「＋」，然後選取下載的 `band11-health-sky.face` 檔案。
 5. 安裝完成後，回到 Mi Fitness 重新連線至手環。
 
-如果要重新安裝同一款錶面（ID `836419412`），請先切換到其他錶面，再刪除舊版本。
+如果要重新安裝同一款錶面（ID `836419413`），請先切換到其他錶面，再刪除舊版本。
 
 如果傳輸逾時，請檢查連線，然後在 AstroBox 中選擇「Retry task」再試一次。
 
