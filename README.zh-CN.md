@@ -9,48 +9,48 @@
 **晴天的早晨、傍晚和夜晚**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/spring.png" width="30%" alt="四月清晨的樱花和昨晚的睡眠时长">
-  <img src="docs/band11-gallery/836419413/zh-CN/dusk.png" width="30%" alt="十二月的香柚和落日">
-  <img src="docs/band11-gallery/836419413/zh-CN/full.png" width="30%" alt="十月的满月与芒草，提示早点休息">
+  <img src="docs/band11-gallery/836419417/zh-CN/spring.png" width="30%" alt="四月清晨的樱花和昨晚的睡眠时长">
+  <img src="docs/band11-gallery/836419417/zh-CN/dusk.png" width="30%" alt="十二月的香柚和落日">
+  <img src="docs/band11-gallery/836419417/zh-CN/full.png" width="30%" alt="十月的满月与芒草，提示早点休息">
 </p>
 
 **晴天的黄昏（当天日落时间为 18:10）**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/sunset55.png" width="30%" alt="17:15 · 日落前 55 分钟">
-  <img src="docs/band11-gallery/836419413/zh-CN/sunset10.png" width="30%" alt="18:00 · 日落前 10 分钟">
-  <img src="docs/band11-gallery/836419413/zh-CN/afterglow.png" width="30%" alt="18:20 · 日落后 10 分钟的晚霞">
+  <img src="docs/band11-gallery/836419417/zh-CN/sunset55.png" width="30%" alt="17:15 · 日落前 55 分钟">
+  <img src="docs/band11-gallery/836419417/zh-CN/sunset10.png" width="30%" alt="18:00 · 日落前 10 分钟">
+  <img src="docs/band11-gallery/836419417/zh-CN/afterglow.png" width="30%" alt="18:20 · 日落后 10 分钟的晚霞">
 </p>
 
 **多云、阴天和大雾**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/maple.png" width="30%" alt="多云的傍晚，红叶下显示还差 380 步">
-  <img src="docs/band11-gallery/836419413/zh-CN/wisteria.png" width="30%" alt="阴天午后的紫藤">
-  <img src="docs/band11-gallery/836419413/zh-CN/fog.png" width="30%" alt="大雾弥漫的早晨，气温 6℃">
+  <img src="docs/band11-gallery/836419417/zh-CN/maple.png" width="30%" alt="多云的傍晚，红叶下显示还差 380 步">
+  <img src="docs/band11-gallery/836419417/zh-CN/wisteria.png" width="30%" alt="阴天午后的紫藤">
+  <img src="docs/band11-gallery/836419417/zh-CN/fog.png" width="30%" alt="大雾弥漫的早晨，气温 6℃">
 </p>
 
 **雨、雪和雷雨**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/hydrangea.png" width="30%" alt="雨中的绣球花和带伞提示">
-  <img src="docs/band11-gallery/836419413/zh-CN/snow.png" width="30%" alt="雪天的香柚和早晨低温提示">
-  <img src="docs/band11-gallery/836419413/zh-CN/storm.png" width="30%" alt="雷雨天的深呼吸提示">
+  <img src="docs/band11-gallery/836419417/zh-CN/hydrangea.png" width="30%" alt="雨中的绣球花和带伞提示">
+  <img src="docs/band11-gallery/836419417/zh-CN/snow.png" width="30%" alt="雪天的香柚和早晨低温提示">
+  <img src="docs/band11-gallery/836419417/zh-CN/storm.png" width="30%" alt="雷雨天的深呼吸提示">
 </p>
 
 **晴夜的月相变化**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/crescent.png" width="30%" alt="四月的弯月和樱花">
-  <img src="docs/band11-gallery/836419413/zh-CN/quarter.png" width="30%" alt="七月的半月、绿枫和 13,665 步">
-  <img src="docs/band11-gallery/836419413/zh-CN/waning.png" width="30%" alt="十二月黎明前的残月和香柚">
+  <img src="docs/band11-gallery/836419417/zh-CN/crescent.png" width="30%" alt="四月的弯月和樱花">
+  <img src="docs/band11-gallery/836419417/zh-CN/quarter.png" width="30%" alt="七月的半月、绿枫和 13,665 步">
+  <img src="docs/band11-gallery/836419417/zh-CN/waning.png" width="30%" alt="十二月黎明前的残月和香柚">
 </p>
 
 **午后散步提示与点按操作**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/walk.png" width="30%" alt="15:12 时步数不足目标的一半，提示去散步">
-  <img src="docs/band11-gallery/836419413/zh-CN/taps.png" width="30%" alt="今天气温 6 至 19℃，还差 4,550 步">
+  <img src="docs/band11-gallery/836419417/zh-CN/walk.png" width="30%" alt="15:12 时步数不足目标的一半，提示去散步">
+  <img src="docs/band11-gallery/836419417/zh-CN/taps.png" width="30%" alt="今天气温 6 至 19℃，还差 4,550 步">
 </p>
 
 点按**天气**，上方会显示今天的最低和最高气温。点按**步数**，下方会显示距离目标还差多少步。
@@ -58,8 +58,8 @@
 **查看今天的活力值和站立进度**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/vitality.png" width="30%" alt="近 7 天活力值 68 分，今天获得 12 分">
-  <img src="docs/band11-gallery/836419413/zh-CN/stand.png" width="30%" alt="距离站立目标还差 3 次">
+  <img src="docs/band11-gallery/836419417/zh-CN/vitality.png" width="30%" alt="近 7 天活力值 68 分，今天获得 12 分">
+  <img src="docs/band11-gallery/836419417/zh-CN/stand.png" width="30%" alt="距离站立目标还差 3 次">
 </p>
 
 点按**活力圆环**，可以同时看到近 7 天的活力值和今天获得的分数。点按**站立次数**，就能看到距离站立目标还差几次。
@@ -69,8 +69,8 @@
 **达成目标，点亮金色星星**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/walked.png" width="30%" alt="步数达标后点按步数，出现一颗金色星星">
-  <img src="docs/band11-gallery/836419413/zh-CN/all.png" width="30%" alt="步数、站立和活力值全部达标">
+  <img src="docs/band11-gallery/836419417/zh-CN/walked.png" width="30%" alt="步数达标后点按步数，出现一颗金色星星">
+  <img src="docs/band11-gallery/836419417/zh-CN/all.png" width="30%" alt="步数、站立和活力值全部达标">
 </p>
 
 步数和站立都达标时，表盘会显示“今天真棒”。如果近 7 天的活力值也达到 100 分，就会显示“全部达成”。每天 18:00 至 21:59，表盘会提醒你回顾当天的成果。睡眠和休息提示会优先显示。
@@ -81,33 +81,33 @@
 **1 月的雪山 · 2 月的梅花 · 3 月的油菜花**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/m01.png" width="30%" alt="1 月的雪山">
-  <img src="docs/band11-gallery/836419413/zh-CN/m02.png" width="30%" alt="2 月的梅花">
-  <img src="docs/band11-gallery/836419413/zh-CN/m03.png" width="30%" alt="3 月的油菜花">
+  <img src="docs/band11-gallery/836419417/zh-CN/m01.png" width="30%" alt="1 月的雪山">
+  <img src="docs/band11-gallery/836419417/zh-CN/m02.png" width="30%" alt="2 月的梅花">
+  <img src="docs/band11-gallery/836419417/zh-CN/m03.png" width="30%" alt="3 月的油菜花">
 </p>
 
 **4 月的樱花 · 5 月的紫藤 · 6 月的绣球花**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/m04.png" width="30%" alt="4 月的樱花">
-  <img src="docs/band11-gallery/836419413/zh-CN/m05.png" width="30%" alt="5 月的紫藤">
-  <img src="docs/band11-gallery/836419413/zh-CN/m06.png" width="30%" alt="6 月的绣球花">
+  <img src="docs/band11-gallery/836419417/zh-CN/m04.png" width="30%" alt="4 月的樱花">
+  <img src="docs/band11-gallery/836419417/zh-CN/m05.png" width="30%" alt="5 月的紫藤">
+  <img src="docs/band11-gallery/836419417/zh-CN/m06.png" width="30%" alt="6 月的绣球花">
 </p>
 
 **7 月的绿枫 · 8 月的向日葵 · 9 月的波斯菊**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/m07.png" width="30%" alt="7 月的绿枫">
-  <img src="docs/band11-gallery/836419413/zh-CN/m08.png" width="30%" alt="8 月的向日葵">
-  <img src="docs/band11-gallery/836419413/zh-CN/m09.png" width="30%" alt="9 月的波斯菊">
+  <img src="docs/band11-gallery/836419417/zh-CN/m07.png" width="30%" alt="7 月的绿枫">
+  <img src="docs/band11-gallery/836419417/zh-CN/m08.png" width="30%" alt="8 月的向日葵">
+  <img src="docs/band11-gallery/836419417/zh-CN/m09.png" width="30%" alt="9 月的波斯菊">
 </p>
 
 **10 月的芒草 · 11 月的红叶 · 12 月的香柚**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/m10.png" width="30%" alt="10 月的芒草">
-  <img src="docs/band11-gallery/836419413/zh-CN/m11.png" width="30%" alt="11 月的红叶">
-  <img src="docs/band11-gallery/836419413/zh-CN/m12.png" width="30%" alt="12 月的香柚">
+  <img src="docs/band11-gallery/836419417/zh-CN/m10.png" width="30%" alt="10 月的芒草">
+  <img src="docs/band11-gallery/836419417/zh-CN/m11.png" width="30%" alt="11 月的红叶">
+  <img src="docs/band11-gallery/836419417/zh-CN/m12.png" width="30%" alt="12 月的香柚">
 </p>
 
 </details>
@@ -115,11 +115,11 @@
 **主屏幕（左）和息屏显示（右）**
 
 <p align="center">
-  <img src="docs/band11-gallery/836419413/zh-CN/rain.png" width="30%" alt="雨天早晨 8:25 的主屏幕，显示气温 11℃、步数及站立次数">
-  <img src="docs/band11-gallery/aod.png" width="30%" alt="息屏显示，12 月 10 日星期四 8:25，雨，11℃">
+  <img src="docs/band11-gallery/836419417/zh-CN/rain.png" width="30%" alt="雨天早晨 8:25 的主屏幕，显示气温 11℃、步数及站立次数">
+  <img src="docs/band11-gallery/836419417/aod.png" width="30%" alt="息屏显示，12 月 10 日 8:25，雨，11℃">
 </p>
 
-息屏显示（AOD）以黑色为背景，显示时间、日期、星期、天气和气温。图中保留了此版本息屏显示使用的日文。
+息屏显示（AOD）采用黑色背景，显示时间、日期（月/日）、天气图标和气温（℃）。四种语言共用同一套息屏界面。
 
 ## 设计理念
 
@@ -169,13 +169,13 @@
 
 已在 Xiaomi Smart Band 11 上通过实机测试。主屏幕会跟随手环的语言设置，支持日语、英语、简体中文和繁体中文。
 
-1. 下载 [band11-health-sky.face（约 4.59 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419413/band11-health-sky.face)，并安装 [AstroBox](https://astrobox.online/en/downloads)。
+1. 下载 [band11-health-sky.face（约 4.45 MB）](https://github.com/tamakoshihiroki/band11-watchface/releases/download/face-b-836419417/band11-health-sky.face)，并安装 [AstroBox](https://astrobox.online/en/downloads)。
 2. 打开 Mi Fitness，同步手环并保存健康数据。
 3. 在手环上依次选择「设置」→「系统操作」→「连接新手机」，让手环进入等待配对状态。
 4. 在 AstroBox 中连接手环，进入设备页面，选择「表盘」→「＋」，然后选取下载的 `band11-health-sky.face` 文件。
 5. 安装完成后，回到 Mi Fitness 重新连接手环。
 
-如果要重新安装同一款表盘（ID `836419413`），请先切换到其他表盘，再删除旧版本。
+如果要重新安装同一款表盘（ID `836419417`），请先切换到其他表盘，再删除旧版本。
 
 如果传输超时，请检查连接，然后在 AstroBox 中选择「Retry task」重试。
 
