@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 
-def records(facebin, files):
+def records(facebin, files, *, language_free=False):
     assets = {Path(path).stem: payload for path, payload in files.items()}
     widgets = []
     images = {}
@@ -63,12 +63,14 @@ def records(facebin, files):
             names.append(resource(f"clock{source}_{value}", panel))
         selector(source, x, 185, names)
     fixed("c58", 95, 185, (22, 88), 226)
-    digits("1012", 30, 150, (15, 32), "d", 2)
-    fixed("d47", 60, 150, (10, 32), 190)
-    digits("1812", 72, 150, (15, 32), "d", 2)
-    weekdays = [resource("weekday"+str(i), tile("wd"+str(i), (78, 32), 190))
-                for i in range(1, 8)]
-    selector("2012", 106, 150, weekdays)
+    date_x = 70 if language_free else 30
+    digits("1012", date_x, 150, (15, 32), "d", 2)
+    fixed("d47", date_x+30, 150, (10, 32), 190)
+    digits("1812", date_x+42, 150, (15, 32), "d", 2)
+    if not language_free:
+        weekdays = [resource("weekday"+str(i), tile("wd"+str(i), (78, 32), 190))
+                    for i in range(1, 8)]
+        selector("2012", 106, 150, weekdays)
 
     # 3031 の区間開始値で絵を選ぶ。温度用に中央を透明にする。
     conditions = [(0,"clear","Sun"), (1,"partly","CloudSun"), (2,"overcast","Cloud"),
@@ -78,16 +80,22 @@ def records(facebin, files):
                   (26,"snow","Snow"), (29,"fog","Haze"), (59,"unknown",None)]
     names = []
     for _, name, icon in conditions:
-        panel = Image.new("RGBA", (212, 40))
-        if icon:
-            panel.paste(tile("small"+icon, (34, 34), 190), (13, 3))
-        label = "w"+name
-        label_width = (struct.unpack_from("<I", assets[label])[0] >> 10) & 2047
-        panel.paste(tile(label, (label_width, 30), 190), (min(146,200-label_width), 4))
+        if language_free:
+            # 天気不明時は透明。右隣に符号を含めた3桁の気温を置く。
+            panel = tile("small"+icon, (34, 34), 190) if icon else Image.new("RGBA", (34, 34))
+        else:
+            panel = Image.new("RGBA", (212, 40))
+            if icon:
+                panel.paste(tile("small"+icon, (34, 34), 190), (13, 3))
+            label = "w"+name
+            label_width = (struct.unpack_from("<I", assets[label])[0] >> 10) & 2047
+            panel.paste(tile(label, (label_width, 30), 190), (min(146,200-label_width), 4))
         names.append(resource("panel"+name, panel))
-    selector("3031", 0, 54, names, [code for code, _, _ in conditions])
-    digits("2031", 48, 48, (27, 55), "tempdigit", 3, signed=True)
-    fixed("celsius", 114, 52, (22, 26), 190)
+    x, y = (33, 57) if language_free else (0, 54)
+    selector("3031", x, y, names, [code for code, _, _ in conditions])
+    temp_right = 154 if language_free else 111
+    digits("2031", temp_right-81, 48, (27, 55), "tempdigit", 3, signed=True)
+    fixed("celsius", temp_right+3, 52, (22, 26), 190)
 
     result = facebin.aod_records(widgets, images)
     anchors = {r["idx"]: r for r in result if r["tag"] == facebin.TAG_ANCHOR}
@@ -96,7 +104,7 @@ def records(facebin, files):
     temp_index = next(i for i, w in enumerate(widgets) if w.get("src") == "2031")
     temp_anchor = anchors[temp_index]
     driver_index, tag = struct.unpack_from("<HH", temp_anchor["payload"])
-    temp_anchor["payload"] = struct.pack("<HHHHII", driver_index, tag, 111, 48, 0, 0)
+    temp_anchor["payload"] = struct.pack("<HHHHII", driver_index, tag, temp_right, 48, 0, 0)
     payload = bytearray(drivers[driver_index]["payload"])
     payload[3] = 0x10
     drivers[driver_index]["payload"] = bytes(payload)

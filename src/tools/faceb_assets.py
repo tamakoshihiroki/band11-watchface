@@ -33,6 +33,24 @@ def weather_tiles():
     return tiles
 
 
+def hint_labels(lang):
+    names = ("rainhint", "cold", "hot", "bed", "relax", "sleep", "uv")
+    colors = ("8fd3ff", "b9d4ff", "ffb46e", "c9adff", "ffb46e", "c9adff", "ffc46e")
+    for name, title, color in zip(names, LABELS[lang]["hints"], colors, strict=True):
+        yield name, title, tuple(bytes.fromhex(color))
+
+
+def chinese_hint_mask(lang, title):
+    # 散歩の提案と同じ20px・600・高さ29px。簡体字と繁体字はそれぞれの書体を使う。
+    font = ImageFont.truetype(str(ROOT/"assets/type"/FONTS[lang]/"FaceB.ttf"), 20*4)
+    font.set_variation_by_axes([600])
+    assert all(bytes(font.getmask(c)) != bytes(font.getmask(chr(65535))) for c in title)
+    w = round(font.getlength(title)/4) + 1
+    mask = Image.new("L", (w*4, 116))
+    ImageDraw.Draw(mask).text((2*w, 54), title, font=font, anchor="mm", fill=255)
+    return mask.resize((w, 29), Image.Resampling.LANCZOS)
+
+
 def generate(folder, lang="ja"):
     labels = LABELS[lang]
     cjk = lang!="en"
@@ -100,9 +118,11 @@ def generate(folder, lang="ja"):
     text('bpm','bpm',18,23,400,True)
     for i,(s,col) in enumerate(zip(labels["stress"],['aaaaaa','c9adff','ffe07a','ffb46e','ff9a9a'])):
         text('str'+str(i),s,22,29,700,cjk,tuple(bytes.fromhex(col)))
-    for name,s,col in zip(("rainhint","cold","hot","bed","relax","sleep","uv"),labels["hints"],
-                          ("8fd3ff","b9d4ff","ffb46e","c9adff","ffb46e","c9adff","ffc46e")):
-        text(name,s,22 if cjk else 19,29,700,cjk,tuple(bytes.fromhex(col)))
+    for name, title, color in hint_labels(lang):
+        if lang in ("zh-Hans", "zh-Hant"):
+            save(name, chinese_hint_mask(lang, title), color)
+        else:
+            text(name, title, 22 if cjk else 19, 29, 700, cjk, color)
     for key, title in zip(("leftprefix","leftunit"), REMAINING[lang]):
         text(key,title,20,29,650,cjk,(143,211,255))
     for digit in "0123456789":
