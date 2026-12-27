@@ -226,3 +226,18 @@ Xiaomi Smart Band 11 でオーナーが動作を確認。公開用に再生成�
 オーナーがBand 11で406版の動作を確認。心拍数をスタンド回数に置き換え、目標に連動する黄色のバーを追加した。402〜405版のひとこと位置調整、睡眠時間、夕方の散歩提案、天気と歩数のタップ操作、残り歩数の桁区切りも含む。
 
 公開用は文字盤一覧のサムネイルだけを更新。実機確認版と内部506ファイル・AOD設定の一致を確認した。4,180,675バイト。サンプルはWatchSimの入力例で、タップは描画用コピーでイベント処理を呼び出して再現した。
+
+## 2026年12月28日　晴れのAODと青空（836419420）
+
+実機で晴れた夜のAODに月が表示されることを確認。AODの6時・19時の境界と晴れ以外の表示は配布ファイルの部品から再現して検証した。通常画面はWatchSimで4言語各34枚、AODは晴れの朝・夜と雨の計3枚を出力した。
+
+417版の配布ファイルを build/aod417/ に置き、MAKER を watchface_tool の親ディレクトリに設定して実行する。背景変換には ImageMagick 7、画像生成には PyMuPDF と Pillow、通常画面の確認には WatchSim を使用する。
+
+```sh
+python3 src/tools/build_weather418.py "$MAKER" build/aod417/band11-health-sky.face
+python3 src/tools/build_sky419.py "$MAKER"
+python3 src/tools/build_moon420.py "$MAKER"
+python3 src/tools/gallery420.py "$MAKER"
+```
+
+配布ファイルは4,456,007バイト。SHA-256 は `b321e5feea5c3a1bbe56cd416aca428d9bc9a295b3267319f1358c17fe61600c`。

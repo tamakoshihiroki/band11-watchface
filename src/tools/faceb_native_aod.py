@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 
-def records(facebin, files, *, language_free=False):
+def records(facebin, files, *, language_free=False, weather_layout=None, night_clear=False):
     assets = {Path(path).stem: payload for path, payload in files.items()}
     widgets = []
     images = {}
@@ -92,8 +92,22 @@ def records(facebin, files, *, language_free=False):
             panel.paste(tile(label, (label_width, 30), 190), (min(146,200-label_width), 4))
         names.append(resource("panel"+name, panel))
     x, y = (33, 57) if language_free else (0, 54)
-    selector("3031", x, y, names, [code for code, _, _ in conditions])
     temp_right = 154 if language_free else 111
+    if weather_layout is not None:
+        assert language_free
+        x, temp_right = weather_layout
+    if night_clear:
+        assert language_free
+        # 時刻で下絵を選択。晴れのときだけ下絵を透過させる。
+        size = (34, 34)
+        moon = resource("nightMoon", tile("smallMoon", size, 190))
+        sun = names[0]
+        selector("0811", x, y, [moon, sun, moon], [0, 6, 19])
+        clear = resource("emptySky", Image.new("RGBA", size))
+        black = resource("coverSky", Image.new("RGBA", size, (0, 0, 0, 255)))
+        selector("3031", x, y, [clear, black], [0, 1])
+        names[0] = clear
+    selector("3031", x, y, names, [code for code, _, _ in conditions])
     digits("2031", temp_right-81, 48, (27, 55), "tempdigit", 3, signed=True)
     fixed("celsius", temp_right+3, 52, (22, 26), 190)
 
